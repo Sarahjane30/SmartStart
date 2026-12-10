@@ -116,7 +116,7 @@
 
   /* ---------- typography ---------- */
 
-  const FONT = "Inter, system-ui, sans-serif";
+  const FONT = "'Instrument Sans', system-ui, sans-serif";
   const MONO = '"IBM Plex Mono", ui-monospace, monospace';
 
   function setTrack(c, px) {
@@ -1851,7 +1851,8 @@
       rail.appendChild(b);
     }
     ui.ticks = [...rail.querySelectorAll("b")];
-    root.querySelector(".wr-corner").innerHTML = `WATERS <span>/</span> ${tr.kind === "ms" ? "MASS SPECTROMETRY" : "LIQUID CHROMATOGRAPHY"}`;
+    root.querySelector(".wr-corner").innerHTML = `WATERS <span>/</span> ${tr.title || (tr.kind === "ms" ? "MASS SPECTROMETRY" : "LIQUID CHROMATOGRAPHY")}`;
+    ui.mode.hidden = !MIRROR[S.track];
   }
 
   function switchTrack(name, at) {

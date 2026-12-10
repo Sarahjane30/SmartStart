@@ -92,7 +92,7 @@
   function wrap(text, maxW, size, weight = 400) {
     const c = cx();
     c.save();
-    c.font = `${weight} ${size}px Inter, system-ui, sans-serif`;
+    c.font = `${weight} ${size}px "Instrument Sans", system-ui, sans-serif`;
     const words = text.split(" ");
     const lines = [];
     let line = "";

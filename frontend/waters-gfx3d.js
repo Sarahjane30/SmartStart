@@ -508,7 +508,7 @@
     if (size < 4.5) return;
     R.push(p.z - (opts.lift == null ? 0.5 : opts.lift), (ctx) => {
       ctx.save();
-      ctx.font = `${opts.weight || 700} ${size}px ${opts.mono ? '"IBM Plex Mono", monospace' : "Inter, sans-serif"}`;
+      ctx.font = `${opts.weight || 700} ${size}px ${opts.mono ? '"IBM Plex Mono", monospace' : "'Instrument Sans', sans-serif"}`;
       ctx.textAlign = opts.align || "center";
       ctx.textBaseline = "middle";
       if (opts.track) {

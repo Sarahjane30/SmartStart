@@ -6,8 +6,8 @@
   <title>SmartStart — Employee Experience</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/style.css?v=84" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css?v=112" />
 </head>
 <body class="employee-page">
   <div id="workspace" class="wx">
@@ -339,27 +339,64 @@
     </button>
 
     <section class="wm-open" aria-label="Prologue: seeing is not the same as understanding">
-      <p class="wm-open-line is-hero" data-beat="see">We see the world <em>around us.</em></p>
-      <p class="wm-open-line is-hero" data-beat="understand">But how much of it do we <em>really understand?</em></p>
-      <p class="wm-open-line" data-beat="medicine">A medicine can look <em>perfect.</em></p>
-      <p class="wm-open-line" data-beat="water">Water can look <em>crystal clear.</em></p>
-      <p class="wm-open-line" data-beat="food">Food can look <em>simple.</em></p>
-      <p class="wm-open-line" data-beat="material">A material can appear <em>flawless.</em></p>
-      <p class="wm-open-line is-low is-big" data-beat="appearance">But appearance only tells us <em>so much.</em></p>
-      <p class="wm-open-line is-low" data-beat="within">Within them are molecules, compounds and interactions <em>too small for our eyes to see.</em></p>
-      <p class="wm-open-line is-low" data-beat="identity">Their identity, composition and properties can make <em>all the difference.</em></p>
-      <p class="wm-open-line is-low" data-beat="observe">To understand what's inside, scientists need <em>more than observation.</em></p>
-      <p class="wm-open-line is-low" data-beat="separate">They need ways to <em>separate, measure and characterise</em> the world at its smallest scales.</p>
-      <p class="wm-open-line is-low" data-beat="analytical"><span class="wm-open-kick">Analytical Sciences</span>Separate a sample into its parts, then <em>identify each one.</em></p>
-      <p class="wm-open-line is-low" data-beat="bio"><span class="wm-open-kick">Biosciences</span>Study cells one at a time, and <em>see what makes each one different.</em></p>
-      <p class="wm-open-line is-low" data-beat="dx"><span class="wm-open-kick">Advanced Diagnostics</span>Help clinicians <em>find the infection</em> hidden in a patient sample.</p>
-      <p class="wm-open-line is-low" data-beat="heat"><span class="wm-open-kick">Materials Sciences</span>Measure how a material <em>responds to heat, force and flow.</em></p>
-      <p class="wm-open-line is-low is-big" data-beat="together">Four ways of seeing <em>the unseen.</em></p>
-      <p class="wm-open-line is-reveal" data-beat="waters">And this is where <strong>Waters</strong> comes in.</p>
-      <p class="wm-open-line is-reveal is-mark" data-beat="mark"><strong>Waters</strong><span class="wm-open-tag">Understanding the unseen. Advancing what is possible.</span><span class="wm-open-divs">Analytical Sciences · Biosciences · Advanced Diagnostics · Materials Sciences</span></p>
-      <div class="wm-open-cue" aria-hidden="true"><span class="is-desk">Scroll to explore · drag to turn</span><span class="is-touch">Swipe to explore · tap the particles</span><i></i></div>
-      <div class="wm-open-progress" aria-hidden="true"><i></i></div>
-      <div class="wm-open-scale" aria-hidden="true"><span>Scale</span><b>≈ 10<sup>7</sup> m</b><em class="is-on">Earth</em></div>
+      <div class="wm-open-scroll" tabindex="0" aria-label="Prologue. Scroll to move through the story."><div class="wm-open-track"></div></div>
+      <p class="wm-open-line is-hero" data-beat="see"><span class="ln">We see</span><span class="ln">the world</span><span class="ln"><em>around us.</em></span></p>
+      <p class="wm-open-line is-hero is-q" data-beat="understand"><span class="ln">But how much of it</span><span class="ln">do we <em>really</em></span><span class="ln"><em>understand?</em></span></p>
+      <p class="wm-open-line is-side" data-beat="medicine"><span class="wm-open-kick">01 / 04 · Medicine</span><span class="ln">A medicine</span><span class="ln">can look</span><span class="ln"><em>perfect.</em></span></p>
+      <p class="wm-open-line is-side is-r" data-beat="water"><span class="wm-open-kick">02 / 04 · Water</span><span class="ln">Water can</span><span class="ln">look <em>crystal</em></span><span class="ln"><em>clear.</em></span></p>
+      <p class="wm-open-line is-side" data-beat="food"><span class="wm-open-kick">03 / 04 · Food</span><span class="ln">Food can</span><span class="ln">look <em>simple.</em></span></p>
+      <p class="wm-open-line is-side is-r" data-beat="material"><span class="wm-open-kick">04 / 04 · Materials</span><span class="ln">A material</span><span class="ln">can appear</span><span class="ln"><em>flawless.</em></span></p>
+      <p class="wm-open-line is-statement" data-beat="appearance"><span class="ln">But appearance only</span><span class="ln">tells us <em>so much.</em></span></p>
+      <p class="wm-open-line is-caption" data-beat="within"><span class="ln">Within them are molecules, compounds</span><span class="ln">and interactions <em>too small</em></span><span class="ln"><em>for our eyes to see.</em></span></p>
+      <p class="wm-open-line is-caption" data-beat="identity"><span class="ln">Their identity, composition and</span><span class="ln">properties can make</span><span class="ln"><em>all the difference.</em></span></p>
+      <p class="wm-open-line is-side is-wide" data-beat="observe"><span class="wm-open-kick">The challenge</span><span class="ln">To understand</span><span class="ln">what's inside,</span><span class="ln">scientists need</span><span class="ln"><em>more than observation.</em></span></p>
+      <p class="wm-open-line is-side is-wide" data-beat="separate"><span class="wm-open-kick">The challenge</span><span class="ln">They need ways to</span><span class="ln"><em>separate, measure</em></span><span class="ln"><em>and characterise</em> the</span><span class="ln">world at its smallest scales.</span></p>
+      <section class="wm-open-scene wm-sep" data-beat="puzzle" aria-label="Separation, explained with a jigsaw puzzle">
+        <p class="wm-scene-kick">The idea · Separation</p>
+        <h2 class="wm-scene-h">To see the whole picture, <em>separate it first.</em></h2>
+        <div class="wm-sep-stage">
+          <svg class="wm-sep-svg" viewBox="0 0 1000 400" aria-hidden="true"></svg>
+          <div class="wm-sep-cap is-a"><b>Before · Unseparated</b><strong>Everything at once</strong><span>One pile of overlapping pieces.</span></div>
+          <div class="wm-sep-cap is-b"><b>After · Separated</b><strong>One group at a time</strong><span>Sorted by colour and edge, each set stands alone. Every piece is quickly recognised, and the whole picture falls into place.</span></div>
+        </div>
+      </section>
+      <p class="wm-open-line is-top" data-beat="analytical"><span class="wm-open-kick is-div">01 / 04<b class="wm-open-div">Analytical Sciences</b>Liquid chromatography</span><span class="ln">Separate a sample into its parts,</span><span class="ln">then <em>identify each one.</em></span></p>
+      <p class="wm-open-line is-top" data-beat="bio"><span class="wm-open-kick is-div">02 / 04<b class="wm-open-div">Biosciences</b>Flow cytometry</span><span class="ln">Read thousands of cells,</span><span class="ln"><em>one at a time.</em></span></p>
+      <p class="wm-open-line is-top" data-beat="dx"><span class="wm-open-kick is-div">03 / 04<b class="wm-open-div">Advanced Diagnostics</b>Microbiology</span><span class="ln">Detect an infection,</span><span class="ln">then find <em>what's causing it.</em></span></p>
+      <p class="wm-open-line is-top" data-beat="mat"><span class="wm-open-kick is-div">04 / 04<b class="wm-open-div">Materials Sciences</b>Thermal analysis</span><span class="ln">Test how a material</span><span class="ln"><em>behaves under heat.</em></span></p>
+      <p class="wm-open-line is-statement" data-beat="together"><span class="ln">Four ways of seeing</span><span class="ln"><em>the unseen.</em></span></p>
+      <section class="wm-open-scene wm-mk" data-beat="markets" aria-label="Solving problems that matter">
+        <p class="wm-scene-kick">Where it matters</p>
+        <h2 class="wm-scene-h">Solving problems <em>that matter.</em></h2>
+        <ol class="wm-mk-row"><li style="--i:0"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6h12M20 6v8l-7 22a4 4 0 0 0 4 5h14a4 4 0 0 0 4-5l-7-22V6"/><path d="M15 30h18"/></svg><b>Pharma</b><strong>High-quality medicines</strong><span>Small molecules, biologics and novel modalities</span></li><li style="--i:1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6v12a10 10 0 0 0 20 0V6"/><path d="M24 28v6a7 7 0 0 0 14 0v-4"/><circle cx="38" cy="27" r="3"/></svg><b>Clinical</b><strong>Early disease detection</strong><span>Newborn screening, endocrinology</span></li><li style="--i:2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 18 22 8 40 8c0 18-10 30-30 30z"/><path d="M10 38 28 20"/></svg><b>Food &amp; Environment</b><strong>Pure food and water</strong><span>PFAS and other contaminants</span></li><li style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="28" height="20" rx="3"/><path d="M36 20h4v8h-4M20 18l-4 7h8l-4 7"/></svg><b>Materials</b><strong>Safe, renewable energy</strong><span>Batteries, electric vehicles</span></li><li style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 8l8 4-6 14-8-4zM20 26l-2 6M12 40h24M30 40a10 10 0 0 0-6-18"/></svg><b>Academic &amp; Government</b><strong>Research</strong><span>Enables scientific discovery</span></li></ol>
+      </section>
+      <section class="wm-open-scene wm-pf wm-life" data-beat="pfas" aria-label="You meet Waters every day">
+        <p class="wm-scene-kick">Closer than you think</p>
+        <h2 class="wm-scene-h">Drank a glass of water today? <em>You've met Waters.</em></h2>
+        <div class="wm-pf-row">
+          <figure class="wm-pf-step" style="--i:0">
+            <svg viewBox="0 0 160 160" aria-hidden="true"><path class="ln" d="M46 24h68l-9 112a8 8 0 0 1-8 7H63a8 8 0 0 1-8-7z"/><path class="wt" d="M50 62h60l-6 74a6 6 0 0 1-6 5H62a6 6 0 0 1-6-5z"/><path class="ln" d="M50 62c10 5 20-5 30 0s20 5 30 0"/></svg>
+            <figcaption><b>The water you drink</b>Tested for invisible contaminants before it reaches your tap.</figcaption>
+          </figure>
+          <figure class="wm-pf-step" style="--i:1">
+            <svg viewBox="0 0 160 160" aria-hidden="true"><rect class="ln" x="34" y="62" width="92" height="40" rx="20" transform="rotate(-35 80 82)"/><path class="ln" d="M80 56v52" transform="rotate(-35 80 82)"/><path class="wt" d="M80 62h26a20 20 0 0 1 0 40H80z" transform="rotate(-35 80 82)"/></svg>
+            <figcaption><b>The medicine you take</b>Checked for purity and the right dose, batch after batch.</figcaption>
+          </figure>
+          <figure class="wm-pf-step" style="--i:2">
+            <svg viewBox="0 0 160 160" aria-hidden="true"><path class="wt" d="M80 136s-46-28-46-62a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 34-46 62-46 62z"/><path class="ln" d="M80 136s-46-28-46-62a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 34-46 62-46 62z"/><path class="sg" d="M44 84h22l6-12 8 24 6-12h30"/></svg>
+            <figcaption><b>A newborn's first test</b>A few drops of blood, screened for rare diseases that can be treated early.</figcaption>
+          </figure>
+          <figure class="wm-pf-step" style="--i:3">
+            <svg viewBox="0 0 160 160" aria-hidden="true"><path class="ln" d="M24 92h112a56 40 0 0 1-112 0z"/><path class="wt" d="M58 92c0-16 10-26 22-26s22 10 22 26z"/><path class="ln" d="M80 66c-2-12 4-22 14-26M92 52c8-2 14 2 16 8"/></svg>
+            <figcaption><b>The food on your plate</b>Screened for pesticides and residues you could never see or taste.</figcaption>
+          </figure>
+        </div>
+        <p class="wm-life-end">That's Waters: unseen, every day, <em>helping keep people safe.</em></p>
+      </section>
+      <p class="wm-open-line is-reveal" data-beat="waters"><span class="ln">And this is where</span><span class="ln"><strong>Waters</strong> comes in.</span></p>
+      <div class="wm-open-note" role="status" aria-live="polite"><b></b><span></span></div>
+      <div class="wm-open-cue" aria-hidden="true"><span class="is-desk">Scroll to look closer</span><span class="is-touch">Swipe to look closer</span><i></i></div>
+      <nav class="wm-open-progress" aria-label="Prologue scenes"><i></i></nav>
     </section>
 
     <section class="wm-intro">
@@ -404,16 +441,17 @@
   <script src="/static/motion.js?v=17"></script>
   <script src="/static/ira-globe.js?v=26"></script>
   <script src="/static/ira-personal.js?v=27"></script>
-  <script src="/static/waters-gfx3d.js?v=3"></script>
+  <script src="/static/waters-gfx3d.js?v=4"></script>
   <script src="/static/waters-ride-world.js?v=4"></script>
-  <script src="/static/waters-ride.js?v=6"></script>
-  <script src="/static/waters-ride-observe.js?v=4"></script>
-  <script src="/static/waters-ride-play.js?v=2"></script>
+  <script src="/static/waters-ride.js?v=8"></script>
+  <script src="/static/waters-ride-observe.js?v=5"></script>
+  <script src="/static/waters-ride-play.js?v=3"></script>
+  <script src="/static/waters-ride-areas.js?v=2"></script>
   <script src="/static/waters-sim.js?v=2"></script>
-  <script src="/static/waters-areas.js?v=1"></script>
-  <script src="/static/waters-universe.js?v=4"></script>
-  <script src="/static/waters-machine.js?v=33"></script>
-  <script src="/static/answer-feedback.js?v=1"></script>
+  <script src="/static/waters-areas.js?v=3"></script>
+  <script src="/static/waters-universe.js?v=11"></script>
+  <script src="/static/waters-machine.js?v=47"></script>
+  <script src="/static/answer-feedback.js?v=2"></script>
   <script src="/static/employee.js?v=42"></script>
 </body>
 </html>

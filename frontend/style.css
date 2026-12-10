@@ -5792,3 +5792,25 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
   background-image: linear-gradient(100deg, #8fe6ff 0%, #60d6ff 30%, #6f8dff 65%, #b993ff 100%);
 }
 .wm-life .wm-pf-row { flex: none; }
+
+/* Division beats: centred header with a glowing division badge */
+.wm-open-line.is-top:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) {
+  top: 11vh; left: 50%; max-width: 80vw; text-align: center;
+  font-size: clamp(1.25rem, 2.1vw, 1.9rem); line-height: 1.18;
+  transform: translate3d(-50%, calc(var(--x) * -6vh), 0);
+}
+.wm-open-line.is-top:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) .wm-open-kick.is-div {
+  display: flex; justify-content: center; align-items: center; gap: 1.1rem; margin-bottom: 0.9rem;
+}
+.wm-open-line:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) .wm-open-div {
+  position: relative; font-size: clamp(1.3rem, 2vw, 1.85rem); padding: 0.62rem 1.5rem 0.66rem 1.2rem;
+  box-shadow: 0 0 48px color-mix(in srgb, var(--dv) 55%, transparent), 0 0 0 5px color-mix(in srgb, var(--dv) 12%, transparent), inset 0 0 22px color-mix(in srgb, var(--dv) 22%, transparent);
+}
+.wm-open-line:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) .wm-open-div::after {
+  content: ""; position: absolute; left: -22%; right: -22%; top: 50%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--dv) 70%, transparent) 18%, transparent 34%, transparent 66%, color-mix(in srgb, var(--dv) 70%, transparent) 82%, transparent);
+  z-index: -1;
+}
+.wm-open-line:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) em {
+  background: none; -webkit-text-fill-color: var(--dv); color: var(--dv);
+}

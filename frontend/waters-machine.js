@@ -970,6 +970,15 @@
     together: [0.872, 0.884, 0.912, 0.924],
     waters: [0.935, 0.95, 2, 3],
   };
+  // The timeline above was authored on [0, 1]; TL opens two gaps in it for the DOM interludes
+  // (the jigsaw before the divisions, then markets and PFAS before the Waters reveal).
+  const TL = (x) => (x < 0 || x > 1 ? x : (x + (x >= 0.53 ? 0.06 : 0) + (x >= 0.93 ? 0.16 : 0)) / 1.22);
+  Object.keys(OPEN_BEATS).forEach((k) => (OPEN_BEATS[k] = OPEN_BEATS[k].map(TL)));
+  Object.assign(OPEN_BEATS, {
+    puzzle: [0.4352, 0.442, 0.477, 0.483],
+    markets: [0.8125, 0.819, 0.859, 0.865],
+    pfas: [0.866, 0.873, 0.934, 0.942],
+  });
   // Scene starts for the progress rail; clicking a tick scrolls there.
   const OPEN_CHAPTERS = [
     ["The globe", 0],
@@ -981,8 +990,15 @@
     ["Biosciences", 0.645],
     ["Advanced Diagnostics", 0.725],
     ["Materials Sciences", 0.805],
-    ["Waters", 0.876],
-  ];
+    ["Four ways", 0.876],
+    ["Waters", 0.935],
+  ]
+    .map(([n, at]) => [n, TL(at)])
+    .concat([
+      ["Separation", 0.4352],
+      ["Problems that matter", 0.8125],
+    ])
+    .sort((p, q) => p[1] - q[1]);
   // One continuous particle timeline: each keyframe is a formation held over [a, b].
   // Camera: `zoom`, horizontal offset `sx` (fraction of width) and vertical `sy` (fraction of height).
   const KF = [
@@ -1000,7 +1016,13 @@
     { s: "mat", a: 0.802, b: 0.852, zoom: 1.66, sx: 0, sy: 0.12 },
     { s: "quad", a: 0.882, b: 0.914, zoom: 1.62, sx: 0, sy: -0.075 },
     { s: "core", a: 0.948, b: 2, zoom: 1.15, sx: 0, sy: -0.07 },
-  ];
+  ]
+    .map((k) => ({ ...k, a: TL(k.a), b: TL(k.b) }))
+    .concat([
+      { s: "rest", a: 0.437, b: 0.481, zoom: 1.6, sx: 0, sy: 0 },
+      { s: "rest", a: 0.814, b: 0.94, zoom: 1.6, sx: 0, sy: 0 },
+    ])
+    .sort((p, q) => p.a - q.a);
   const KI = Object.fromEntries(KF.map((k, i) => [k.s, i]));
   const OBJ = ["tablet", "drop", "food", "material"];
   const OBJ_LABEL = ["A medicine tablet", "A drop of water", "A food sample", "A material surface"];
@@ -1350,7 +1372,50 @@
     walk(el);
     el.style.setProperty("--n", i);
   }
-  opEls.lines.forEach(splitWords);
+  opEls.lines.forEach((el) => splitWords(el.classList.contains("wm-open-scene") ? el.querySelector(".wm-scene-h") : el));
+
+  // Jigsaw interlude: one pile that sorts itself into four colour groups as the visitor scrolls.
+  const JIGSAW = (() => {
+    const svg = $(".wm-sep-svg");
+    if (!svg) return null;
+    const cols = ["#60d6ff", "#b993ff", "#6fe8c4", "#ffc983"];
+    const path = "M0 0H14C14-6 26-6 26 0H40V14C46 14 46 26 40 26V40H26C26 34 14 34 14 40H0V26C6 26 6 14 0 14Z";
+    let seedN = 7;
+    const rnd = () => ((seedN = (seedN * 16807) % 2147483647) / 2147483647);
+    const pieces = [];
+    for (let g = 0; g < 4; g += 1) {
+      for (let n = 0; n < 12; n += 1) {
+        const ang = rnd() * TAU;
+        const rad = Math.sqrt(rnd()) * 150;
+        const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        el.setAttribute("d", path);
+        el.setAttribute("fill", cols[g]);
+        el.setAttribute("fill-opacity", "0.85");
+        el.setAttribute("stroke", "rgba(2,4,11,0.7)");
+        el.setAttribute("stroke-width", "1.5");
+        svg.append(el);
+        pieces.push({
+          el,
+          a: [500 + Math.cos(ang) * rad * 1.5 - 20, 200 + Math.sin(ang) * rad * 0.7 - 20, rnd() * 360],
+          b: [125 + g * 250 + ((n % 4) - 1.5) * 50 - 20, 200 + (Math.floor(n / 4) - 1) * 52 - 20, 0],
+          d: rnd() * 0.35,
+        });
+      }
+    }
+    pieces.sort(() => rnd() - 0.5).forEach((q) => svg.append(q.el));
+    let last = -1;
+    return (k) => {
+      if (Math.abs(k - last) < 0.002) return;
+      last = k;
+      pieces.forEach((q) => {
+        const e = sm(clamp((k - q.d) / 0.65, 0, 1));
+        const x = lerp(q.a[0], q.b[0], e);
+        const y = lerp(q.a[1], q.b[1], e);
+        const r = lerp(q.a[2], q.b[2], e);
+        q.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)} 20 20)`);
+      });
+    };
+  })();
 
   function openLayout() {
     if (S.narrow) {
@@ -1575,6 +1640,11 @@
       return { w: add(c, q.map((v) => v * 1.65)), col: C[COMP[g]], size: 0.012, a: 1 };
     }
     const d = OPEN_DOTS[i];
+    if (s === "rest") {
+      const sp = 3.4 + seed * 1.6;
+      const dr = t * 0.03 + seed * TAU;
+      return { w: [d[0] * sp + Math.sin(dr) * 0.05, d[1] * sp * 0.6, d[2] * sp], col: C.ice, size: 0.008, a: 0.16 };
+    }
     return { w: [d[0] * 0.14, d[1] * 0.14, d[2] * 0.14], col: C.cyan, size: 0.01, a: 1 };
   }
 
@@ -1685,7 +1755,7 @@
       OP.v = 0;
     }
     OP.st = stageAt(OP.p);
-    OP.sep = sm((OP.p - 0.457) / 0.029);
+    OP.sep = sm((OP.p - TL(0.457)) / (TL(0.486) - TL(0.457)));
     if (OP.pin && !hitById(OP.pin)) OP.pin = null;
     const focus = OP.hover || OP.pin;
     const kt = Math.min(1, dt * 6);
@@ -1721,7 +1791,7 @@
       return { zoom: (g.r / S.unit / 1.06) * lerp(1, 1.06, t), sx: (g.cx - S.w / 2) / S.w, sy: (g.cy - S.h / 2) / S.h };
     }
     if (K.s === "core") {
-      const out = sm((OP.p - 0.975) / 0.025);
+      const out = sm((OP.p - TL(0.975)) / (1 - TL(0.975)));
       return { zoom: lerp(K.zoom, 1, out), sx: 0, sy: lerp(K.sy, 0, out) };
     }
     if (OBJ.includes(K.s)) return { zoom: K.zoom * (1 + 0.07 * t), sx: K.sx * (1 - 0.06 * t), sy: K.sy };
@@ -2828,6 +2898,11 @@
       const rising = p <= W[2];
       const r = (rising ? k : 1) * (el.dataset.beat === "see" ? ready : 1);
       setOpenK(el, rising ? (r > 0 ? 1 : 0) : k, r, rising ? 0 : 1 - k);
+      if (el.classList.contains("wm-open-scene") && k > 0) {
+        const hold = clamp((p - W[1]) / (W[2] - W[1]), 0, 1);
+        el.style.setProperty("--s", hold.toFixed(3));
+        if (el.dataset.beat === "puzzle") JIGSAW?.(reduce ? 1 : clamp((p - W[0]) / (W[2] - W[0]) * 1.25 - 0.15, 0, 1));
+      }
     });
     syncNote();
     if (opEls.ticks) {

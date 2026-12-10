@@ -29,13 +29,12 @@ API docs: http://127.0.0.1:8000/docs
 
 ### Absolute beginners (no Git / no VS Code)
 
-Use the **latest** pack (Layers 1–4 portal — not the early Layer 1–2-only `main` tree):
+Core SmartStart only (from `cursor/waters-intro-scroll-76dd`) — **no** iCIMS / Jira / ServiceNow companion apps to run:
 
 - ZIP: [`docs/SmartStart.zip`](docs/SmartStart.zip)
 - Guide: [`docs/SmartStart_Beginner_Run_Guide.docx`](docs/SmartStart_Beginner_Run_Guide.docx)
 
-Extract `SmartStart.zip` → install Python if needed → follow the Word doc → open http://127.0.0.1:8000/  
-You should see the **Sign-in portal** (Employer / Employee), not the old Command Center-only first version.
+Extract `SmartStart.zip` → install Python if needed → follow the Word doc → open http://127.0.0.1:8000/
 
 ## Layer 2 API
 

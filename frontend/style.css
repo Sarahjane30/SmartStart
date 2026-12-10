@@ -5670,3 +5670,26 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
 .wr-mode[hidden] { display: none; }
 .wm.is-brand .wm-uni-film { color: var(--wm-brand-ink); }
 .wm.is-brand .wm-uni-area.has-steps .wm-uni-step { background: rgba(255, 255, 255, 0.85); }
+
+/* Division pages share one template: back + film in the top row, one heading size, one card surface. */
+.wm-uni-crumb { gap: 0.8rem; }
+.wm-uni-crumb .wm-uni-film { margin: 0; padding: 0.3rem 0.95rem 0.3rem 0.3rem; }
+.wm-uni-crumb .wm-uni-film i { width: 1.55rem; height: 1.55rem; }
+.wm-uni-crumb .wm-uni-film i::after { left: 0.62rem; top: 0.45rem; border-width: 0.32rem 0 0.32rem 0.5rem; }
+.wm-uni-crumb .wm-uni-film strong { font-size: 0.82rem; }
+.wm-uni-area.has-steps .wm-uni-copy h2 { font-size: clamp(1.8rem, 2.7vw, 2.7rem); line-height: 1.02; letter-spacing: -0.025em; margin: 0 0 0.7rem; text-shadow: none; white-space: nowrap; }
+.wm-uni-area.has-steps .wm-uni-copy .wm-uni-tag { font-size: clamp(1rem, 1.25vw, 1.2rem); margin-bottom: 1.3rem; max-width: 31rem; text-wrap: balance; }
+.wm-uni-area.has-steps .wm-uni-copy { top: 9.2rem; bottom: auto; transform: none; max-height: calc(100% - 12.6rem); width: min(31rem, 40vw); }
+.wm-uni-journey, .wm-uni-area.has-steps .wm-uni-step { background: rgba(6, 16, 44, 0.6); border: 1px solid rgba(160, 190, 255, 0.16); border-left: 2px solid var(--c); border-radius: 14px; }
+.wm-uni-area.has-steps .wm-uni-label { margin: 0 0 0.6rem !important; }
+.wm-uni-textlink { position: absolute; right: 1.6rem; bottom: 2.6rem; margin: 0 !important; pointer-events: auto; }
+@media (max-height: 760px) and (min-width: 700px) and (orientation: landscape) {
+  .wm-uni-area.has-steps .wm-uni-copy { top: 8.2rem; max-height: calc(100% - 10.6rem); }
+  .wm-uni-area.has-steps .wm-uni-copy h2 { font-size: 2rem; }
+  .wm-uni-area.has-steps .wm-uni-copy .wm-uni-tag { margin-bottom: 1rem; }
+}
+@media (max-width: 699px) {
+  .wm-uni-area.has-steps .wm-uni-copy { top: auto; bottom: 0; }
+  .wm-uni-area.has-steps .wm-uni-copy h2 { white-space: normal; }
+  .wm-uni-textlink { display: none; }
+}

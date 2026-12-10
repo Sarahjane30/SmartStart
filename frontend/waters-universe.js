@@ -103,24 +103,23 @@
       const sec = box.querySelector(".wm-uni-area");
       sec.style.setProperty("--c", rgba(C[a.accent], 1));
       sec.setAttribute("aria-label", a.division);
-      sec.classList.toggle("has-steps", !!a.steps);
+      sec.classList.add("has-steps");
       sec.innerHTML = `
         <nav class="wm-uni-crumb" aria-label="Technology areas">
           <button type="button" class="wm-uni-back">← All four areas</button>
-          ${a.steps ? `<button type="button" class="wm-uni-read is-quiet">Text version</button>` : ""}
+          ${
+            a.steps && a.film
+              ? `<button type="button" class="wm-uni-film" title="${esc(a.film.what)}"><i aria-hidden="true"></i><strong>${esc(a.film.label)}</strong></button>`
+              : ""
+          }
         </nav>
         <div class="wm-uni-copy">
           <h2 tabindex="-1">${esc(a.division)}</h2>
           <p class="wm-uni-tag">${esc(a.tagline)}</p>
-          ${a.steps ? "" : `<p>${esc(d.simple || a.teaser)}</p>`}
+          ${a.steps || live ? "" : `<p>${esc(d.simple || a.teaser)}</p>`}
           ${
             a.steps
-              ? `${
-                  a.film
-                    ? `<button type="button" class="wm-uni-film" title="${esc(a.film.what)}"><i aria-hidden="true"></i><strong>${esc(a.film.label)}</strong></button>`
-                    : ""
-                }
-                 <div class="wm-uni-steps" role="tablist" aria-label="${esc(a.division)} steps">${a.steps
+              ? `<div class="wm-uni-steps" role="tablist" aria-label="${esc(a.division)} steps">${a.steps
                    .map(
                      (s, n) => `<button type="button" role="tab" class="wm-uni-stepbtn" data-s="${n}"><span>${n + 1}</span>${esc(s.title)}</button>`
                    )
@@ -137,14 +136,15 @@
                  ${a.note ? `<p class="wm-uni-note">${esc(a.note)}</p>` : ""}
                  <button type="button" class="wm-uni-read">Read about ${esc(a.division)} as text</button>`
           }
-        </div>`;
+        </div>
+        ${a.steps || live ? `<button type="button" class="wm-uni-read is-quiet wm-uni-textlink">Text version</button>` : ""}`;
       sec.querySelectorAll("[data-j]").forEach((b) =>
         b.addEventListener("click", () => {
           const j = a.journeys[Number(b.dataset.j)];
           kit.onJourney(j.track, j.kind);
         })
       );
-      sec.querySelector(".wm-uni-read")?.addEventListener("click", () => kit.onText());
+      sec.querySelectorAll(".wm-uni-read").forEach((b) => b.addEventListener("click", () => kit.onText()));
       sec.querySelector(".wm-uni-film")?.addEventListener("click", () => kit.onJourney(a.film.track, a.film.kind));
       sec.querySelector(".wm-uni-back").addEventListener("click", () => closeArea());
       sec.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => setStep(Number(b.dataset.s))));

@@ -213,7 +213,6 @@
         const off = yy < NOZ.neck ? lerp(NOZ.wTop * 0.8, NOZ.wCh * 0.6, sm((yy - NOZ.top) / (NOZ.neck - NOZ.top))) : NOZ.wCh * 0.6;
         dot(NOZ.x + side * off, yy, 1.2, C.blue, 0.35 * a);
       }
-      B.text("Sheath fluid", NOZ.x + NOZ.wTop + 10, NOZ.top + 30, 0.55 * a);
       const lx0 = 250;
       const g = ctx.createLinearGradient(lx0, 0, NOZ.x, 0);
       g.addColorStop(0, rgba(C.violet, 0.15 * a));
@@ -271,7 +270,6 @@
         }
         ctx.stroke();
       });
-      B.text("Time →", TR.x + TR.w, DET[2].y + TR.h / 2 + 8, 0.5 * a, { align: "right" });
     }
 
     function drawPlot(a) {
@@ -333,7 +331,7 @@
         B.fit(R);
         B.begin();
         ctx.globalCompositeOperation = "lighter";
-        const e = st.emph.map((v) => 0.4 + 0.6 * v);
+        const e = st.emph.map((v) => 0.12 + 0.88 * v);
         drawTube(a * e[0]);
         const kNow = Math.floor(st.T * RATE);
         let cross = null;

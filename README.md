@@ -27,6 +27,15 @@ Open the Command Center: http://127.0.0.1:8000/
 
 API docs: http://127.0.0.1:8000/docs
 
+### Absolute beginners (no Git / no VS Code)
+
+Core SmartStart only (from `cursor/waters-intro-scroll-76dd`) — **no** iCIMS / Jira / ServiceNow companion apps to run:
+
+- ZIP: [`docs/SmartStart.zip`](docs/SmartStart.zip)
+- Guide: [`docs/SmartStart_Beginner_Run_Guide.docx`](docs/SmartStart_Beginner_Run_Guide.docx)
+
+Extract `SmartStart.zip` → install Python if needed → follow the Word doc → open http://127.0.0.1:8000/
+
 ## Layer 2 API
 
 | Method | Path | Purpose |

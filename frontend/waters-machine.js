@@ -12,13 +12,13 @@
   const THEME_KEY = "wm-theme-brand";
   const PALETTE = {
     night: {
-      cyan: [111, 220, 255],
-      blue: [146, 174, 214],
-      violet: [255, 170, 124],
-      ice: [243, 239, 232],
-      mint: [128, 226, 196],
+      cyan: [96, 214, 255],
+      blue: [96, 136, 255],
+      violet: [170, 128, 255],
+      ice: [218, 232, 255],
+      mint: [112, 238, 208],
       amber: [255, 198, 120],
-      steel: [158, 164, 176],
+      steel: [150, 165, 196],
     },
     /* Sampled from Waters corporate brand art: #0077BB white→blue field */
     brand: {
@@ -805,7 +805,7 @@
       if (p.z < pc.z - 0.1) continue;
       dot(p.x, p.y, 0.012 * p.s, C.ice, 0.35 * a);
     }
-    if (!o.calm) strokePts(ring(P, R * 1.28, 1.2, 0.35, S.t * 0.2, 80), C.cyan, 0.3 * a, 1, pc.z, 0.15);
+    strokePts(ring(P, R * (o.calm ? 1.28 : 1.14), 1.2, 0.35, S.t * 0.2, 80), C.cyan, 0.3 * a, 1, pc.z, 0.15);
     if (o.sites === false) return R;
 
     const sites = S.data?.components.find((c) => c.id === "world")?.sites || [];
@@ -1455,8 +1455,8 @@
       const br = 1 + 0.018 * Math.sin(S.t * 0.9 + seed * TAU) * live;
       return {
         w: [br * (d[0] * OP.cs - d[2] * OP.sn), br * d[1], br * (d[0] * OP.sn + d[2] * OP.cs)],
-        col: seed < 0.07 ? C.cyan : C.ice,
-        size: seed < 0.07 ? 0.015 : 0.011,
+        col: seed < 0.1 ? C.cyan : seed > 0.94 ? C.violet : C.ice,
+        size: seed < 0.1 ? 0.016 : 0.011,
         a: 1,
         globe: true,
       };
@@ -2315,7 +2315,7 @@
     const appear = reduce ? 1 : ease(OP.age / 2.2);
     const live = reduce ? 0 : 1;
     const globeW = weightOf(KI.globe);
-    const R = drawGlobe([0, 0, 0], appear * globeW, 1 / 0.58, { dots: false, sites: false, calm: true });
+    const R = drawGlobe([0, 0, 0], appear * globeW, 1 / 0.58, { dots: false, sites: false });
     OP.cs = Math.cos(S.globeSpin);
     OP.sn = Math.sin(S.globeSpin);
     const pc = project([0, 0, 0]);
@@ -2475,9 +2475,14 @@
       ctx.beginPath();
       ctx.arc(OP.lx, OP.ly, lensR, 0, TAU);
       ctx.clip();
-      ctx.fillStyle = `rgba(8, 13, 29, ${0.92 * lw})`;
+      ctx.fillStyle = `rgba(4, 9, 28, ${0.72 * lw})`;
       ctx.fillRect(OP.lx - lensR, OP.ly - lensR, lensR * 2, lensR * 2);
       ctx.globalCompositeOperation = "lighter";
+      const g = ctx.createRadialGradient(OP.lx, OP.ly, 0, OP.lx, OP.ly, lensR);
+      g.addColorStop(0, rgba(C.blue, 0.16 * lw));
+      g.addColorStop(1, rgba(C.blue, 0));
+      ctx.fillStyle = g;
+      ctx.fillRect(OP.lx - lensR, OP.ly - lensR, lensR * 2, lensR * 2);
       for (const q of lensPts) {
         const rr = S.narrow ? 4.2 : 5.6;
         const rot = q.seed * TAU + S.t * 0.6 * live;
@@ -2497,7 +2502,7 @@
       }
       ctx.restore();
       ctx.globalCompositeOperation = "lighter";
-      ctx.strokeStyle = rgba(C.ice, 0.55 * lw);
+      ctx.strokeStyle = rgba(C.cyan, 0.6 * lw);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(OP.lx, OP.ly, lensR, 0, TAU);
@@ -2520,7 +2525,7 @@
         const tw = ctx.measureText(text).width + 28;
         if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
         const ly = OP.ly + lensR + cue + 14;
-        ctx.fillStyle = `rgba(8, 13, 29, ${0.92 * hint})`;
+        ctx.fillStyle = `rgba(4, 9, 28, ${0.85 * hint})`;
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(OP.lx - tw / 2, ly - cue * 0.95, tw, cue * 1.9, cue);
         else ctx.rect(OP.lx - tw / 2, ly - cue * 0.95, tw, cue * 1.9);

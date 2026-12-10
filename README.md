@@ -27,6 +27,14 @@ Open the Command Center: http://127.0.0.1:8000/
 
 API docs: http://127.0.0.1:8000/docs
 
+### Absolute beginners (no Git / no VS Code)
+
+Step-by-step Word guide for Windows and Mac:
+
+[`docs/SmartStart_Beginner_Run_Guide.docx`](docs/SmartStart_Beginner_Run_Guide.docx)
+
+Download the project as a ZIP from GitHub, install Python from python.org, then follow the doc.
+
 ## Layer 2 API
 
 | Method | Path | Purpose |

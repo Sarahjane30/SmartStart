@@ -2475,7 +2475,7 @@
       ctx.beginPath();
       ctx.arc(OP.lx, OP.ly, lensR, 0, TAU);
       ctx.clip();
-      ctx.fillStyle = `rgba(8, 22, 72, ${0.92 * lw})`;
+      ctx.fillStyle = `rgba(1, 31, 91, ${0.92 * lw})`;
       ctx.fillRect(OP.lx - lensR, OP.ly - lensR, lensR * 2, lensR * 2);
       ctx.globalCompositeOperation = "lighter";
       for (const q of lensPts) {
@@ -2520,7 +2520,7 @@
         const tw = ctx.measureText(text).width + 28;
         if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
         const ly = OP.ly + lensR + cue + 14;
-        ctx.fillStyle = `rgba(8, 22, 72, ${0.92 * hint})`;
+        ctx.fillStyle = `rgba(1, 31, 91, ${0.92 * hint})`;
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(OP.lx - tw / 2, ly - cue * 0.95, tw, cue * 1.9, cue);
         else ctx.rect(OP.lx - tw / 2, ly - cue * 0.95, tw, cue * 1.9);

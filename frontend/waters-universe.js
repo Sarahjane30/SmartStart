@@ -678,7 +678,7 @@
       if (ex > 0.01) {
         if (S.brand) ctx.fillStyle = `rgba(235,245,252,${0.75 * ex * a})`;
         else {
-          ctx.fillStyle = `rgba(8,22,58,${0.96 * ex * a})`;
+          ctx.fillStyle = `rgba(1,31,91,${0.96 * ex * a})`;
         }
         ctx.fillRect(r.x, r.y, r.w, r.h);
       }

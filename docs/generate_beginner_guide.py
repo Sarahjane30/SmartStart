@@ -1,4 +1,4 @@
-"""Generate the SmartStart beginner Word guide (ZIP already provided — extract & run)."""
+"""Generate the SmartStart beginner Word guide for the LATEST ZIP (v0.6 portal build)."""
 
 from pathlib import Path
 
@@ -9,6 +9,8 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 OUT = Path(__file__).resolve().parent / "SmartStart_Beginner_Run_Guide.docx"
+ZIP_NAME = "SmartStart.zip"
+VERSION_LABEL = "latest build (v0.6 — Layers 1–4 + portal, IRA, companions)"
 
 
 def set_run_font(run, name="Calibri", size=11, bold=False, italic=False, color=None):
@@ -108,96 +110,102 @@ def build():
 
     subtitle = doc.add_paragraph()
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = subtitle.add_run("Extract the ZIP & Run It on Your Laptop")
+    r = subtitle.add_run("Extract the ZIP & Run the Latest Version")
     set_run_font(r, size=16, bold=True, color=RGBColor(0x2C, 0x5F, 0x8A))
     subtitle.paragraph_format.space_after = Pt(4)
 
     tag = doc.add_paragraph()
     tag.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = tag.add_run(
-        "For absolute beginners — you already have the ZIP file\n"
-        "(No Visual Studio Code • No Git • No coding experience needed)"
+        "For absolute beginners — no Visual Studio Code, no Git\n"
+        f"Uses {ZIP_NAME} — {VERSION_LABEL}"
     )
     set_run_font(r, size=11, italic=True, color=RGBColor(0x55, 0x55, 0x55))
-    tag.paragraph_format.space_after = Pt(6)
+    tag.paragraph_format.space_after = Pt(18)
 
-    ver = doc.add_paragraph()
-    ver.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = ver.add_run("Guide for the latest SmartStart (Layers 1–2, Command Center)")
-    set_run_font(r, size=10, italic=True, color=RGBColor(0x66, 0x66, 0x66))
-    ver.paragraph_format.space_after = Pt(18)
-
-    # --- Intro ---
-    add_heading_styled(doc, "1. What this is", level=1)
+    # --- Why your old run looked like v1 ---
+    add_heading_styled(doc, "0. If you already ran an older SmartStart", level=1)
     add_para(
         doc,
-        "SmartStart is a practice (sandbox) app for employee onboarding. "
-        "All names and data inside are fake / synthetic. When you finish these steps, "
-        "a dashboard called the Employer Command Center opens in your web browser.",
+        "The first SmartStart (Layers 1–2 only) opens straight into a Command Center dashboard. "
+        "The latest SmartStart opens a Sign-in / portal page where you choose Employer or Employee.",
     )
+    add_para(doc, "You are on the old version if:")
+    add_bullet(doc, "The browser title or page jumps straight into a joiner table with no Employer / Employee choice")
+    add_bullet(doc, "Your folder has only backend, frontend, docs, tests (no icims, ira, jira, servicenow, preboarding, ithelp)")
     add_para(
         doc,
-        "Someone already gave you (or you already have) a ZIP file of the project. "
-        "You do not need to download anything from GitHub. You also do not need "
-        "Visual Studio Code or Git.",
+        "Fix: stop the old app (Ctrl + C in the terminal), delete or ignore the old unzipped folder, "
+        f"and use the file named {ZIP_NAME} from the docs folder (bundled with this guide). "
+        "Then follow Section 2 below.",
+    )
+    add_callout(
+        doc,
+        "How to know you have the latest ZIP",
+        f"After unzipping {ZIP_NAME}, the SmartStart folder must contain folders like "
+        "icims, ira, jira, servicenow, preboarding, and ithelp — not only backend and frontend.",
+    )
+
+    # --- What this is ---
+    add_heading_styled(doc, "1. What you will run", level=1)
+    add_para(
+        doc,
+        "SmartStart is a practice (sandbox) employee-experience platform. All data is fake / synthetic. "
+        "The latest build includes:",
+    )
+    add_bullet(doc, " Employer / Employee sign-in portal", bold_prefix="Portal —")
+    add_bullet(doc, " Command Center for HR / IT / Manager / Ops", bold_prefix="Employer —")
+    add_bullet(doc, " Intern / FTE dashboards", bold_prefix="Employee —")
+    add_bullet(doc, " chatbot / predict / recommend screens", bold_prefix="AI features —")
+    add_bullet(
+        doc,
+        " optional mock iCIMS, ServiceNow, Jira, Waters Welcome, and IRA desktop companion",
+        bold_prefix="Companions —",
     )
 
     # --- What you need ---
     add_heading_styled(doc, "2. What you need", level=1)
-    add_bullet(doc, "The SmartStart ZIP file (already on your laptop, USB drive, email, or shared folder)")
+    add_bullet(doc, f"The file {ZIP_NAME} (the latest pack — sit it next to this Word guide, or find it in the docs folder)")
     add_bullet(doc, "A Windows PC or a Mac")
     add_bullet(doc, "A web browser (Chrome, Edge, Safari, or Firefox)")
-    add_bullet(doc, "Internet once, to install Python if it is not installed yet")
-    add_callout(
-        doc,
-        "Tip",
-        "If a step fails, jump to Section 7 (Troubleshooting).",
-    )
+    add_bullet(doc, "Internet once, if Python is not installed yet")
 
     # --- Extract ---
-    add_heading_styled(doc, "3. Extract (unzip) the ZIP file", level=1)
+    add_heading_styled(doc, "3. Extract (unzip) SmartStart.zip", level=1)
     add_para(
         doc,
-        "A ZIP is a packed folder. You must unpack it before the app can run. "
-        "The file name may look like SmartStart.zip, SmartStart-main.zip, or similar.",
+        f"Use {ZIP_NAME} only — not an older SmartStart-main.zip from the first version.",
     )
 
     add_heading_styled(doc, "Windows", level=2)
-    add_numbered(doc, "Find the ZIP file (Downloads, Desktop, USB stick, or wherever it was saved).")
-    add_numbered(doc, "Right-click the ZIP → Extract All… → choose Desktop → Extract.")
+    add_numbered(doc, f"Find {ZIP_NAME}.")
+    add_numbered(doc, "Right-click → Extract All… → choose Desktop → Extract.")
     add_numbered(
         doc,
-        "You should now see a normal folder (not ending in .zip). Open it. "
-        "Inside you should see folders named backend, frontend, docs, and tests, "
-        "plus a file named pyproject.toml.",
+        "Open the new SmartStart folder. Confirm you see backend, frontend, icims, ira, jira, "
+        "servicenow, preboarding, ithelp, and pyproject.toml.",
     )
 
     add_heading_styled(doc, "Mac", level=2)
-    add_numbered(doc, "Find the ZIP file.")
-    add_numbered(doc, "Double-click it. macOS creates an unpacked folder next to the ZIP.")
-    add_numbered(doc, "Drag that folder to your Desktop so it is easy to find.")
+    add_numbered(doc, f"Double-click {ZIP_NAME}.")
+    add_numbered(doc, "Drag the SmartStart folder to your Desktop.")
     add_numbered(
         doc,
-        "Open the folder and confirm you see backend, frontend, docs, tests, and pyproject.toml.",
+        "Open it and confirm the same folders listed above (including icims / ira / jira / servicenow).",
     )
     add_callout(
         doc,
         "Important",
-        "From here on, “the SmartStart folder” means the unzipped folder — "
-        "not the .zip file. Leave the .zip alone after extracting.",
+        "Always work from the unzipped SmartStart folder, not from inside the .zip file.",
     )
 
     # --- Python ---
-    add_heading_styled(doc, "4. Install Python (only if you do not have it)", level=1)
-    add_para(
-        doc,
-        "SmartStart needs Python 3.11 or newer. Check first before installing.",
-    )
+    add_heading_styled(doc, "4. Install Python (only if needed)", level=1)
+    add_para(doc, "You need Python 3.11 or newer.")
 
-    add_heading_styled(doc, "Check if Python is already there", level=2)
-    add_para(doc, "On Windows: Start → type cmd → open Command Prompt.")
-    add_para(doc, "On Mac: press Command (⌘) + Space → type Terminal → Enter.")
-    add_para(doc, "Type one of these and press Enter:")
+    add_heading_styled(doc, "Check first", level=2)
+    add_para(doc, "Windows: Start → type cmd → open Command Prompt.")
+    add_para(doc, "Mac: Command (⌘) + Space → Terminal → Enter.")
     add_code_block(
         doc,
         [
@@ -207,52 +215,35 @@ def build():
     )
     add_para(
         doc,
-        "If you see Python 3.11, 3.12, 3.13 (or higher), skip to Section 5. "
-        "Remember whether python or python3 worked — use that same word later.",
+        "If you see 3.11+, skip install. Remember whether python or python3 worked.",
     )
 
-    add_heading_styled(doc, "Install Python on Windows", level=2)
-    add_numbered(doc, "Go to https://www.python.org/downloads/ and click the yellow Download button.")
-    add_numbered(doc, "Run the installer.")
+    add_heading_styled(doc, "Install on Windows", level=2)
+    add_numbered(doc, "Go to https://www.python.org/downloads/ and download Python 3.11+.")
     add_numbered(
         doc,
-        "CRITICAL: check “Add python.exe to PATH” (or “Add Python to PATH”) at the bottom, "
-        "then click Install Now.",
+        "Run the installer. CRITICAL: check “Add python.exe to PATH”, then Install Now.",
     )
-    add_numbered(doc, "Close the installer. Close and reopen Command Prompt, then check python --version again.")
+    add_numbered(doc, "Close and reopen Command Prompt. Check python --version again.")
 
-    add_heading_styled(doc, "Install Python on Mac", level=2)
-    add_numbered(doc, "Go to https://www.python.org/downloads/ and download Python 3.11 or newer.")
-    add_numbered(doc, "Open the .pkg and finish the installer (Continue → Agree → Install).")
-    add_numbered(
-        doc,
-        "If a window offers “Install Certificates.command”, double-click it once, then close that window.",
-    )
+    add_heading_styled(doc, "Install on Mac", level=2)
+    add_numbered(doc, "Download Python 3.11+ from https://www.python.org/downloads/")
+    add_numbered(doc, "Open the .pkg and finish the installer.")
+    add_numbered(doc, "If “Install Certificates.command” appears, double-click it once.")
     add_numbered(doc, "Reopen Terminal and check python3 --version.")
 
-    # --- Terminal in folder ---
+    # --- Terminal ---
     add_heading_styled(doc, "5. Open a terminal inside the SmartStart folder", level=1)
-    add_para(
-        doc,
-        "Commands must run from inside the unzipped SmartStart folder.",
-    )
 
     add_heading_styled(doc, "Windows", level=2)
     add_numbered(doc, "Open the unzipped SmartStart folder.")
-    add_numbered(
-        doc,
-        "Click the address bar at the top, type cmd, and press Enter. "
-        "Command Prompt opens already in that folder.",
-    )
-    add_para(doc, "Or in Command Prompt, type cd then a space, drag the SmartStart folder into the window, and press Enter.")
+    add_numbered(doc, "Click the address bar, type cmd, press Enter.")
 
     add_heading_styled(doc, "Mac", level=2)
     add_numbered(doc, "Open Terminal.")
-    add_numbered(doc, "Type cd then a space (do not press Enter yet).")
-    add_numbered(doc, "Drag the unzipped SmartStart folder into the Terminal window, then press Enter.")
+    add_numbered(doc, "Type cd then a space, drag the SmartStart folder in, press Enter.")
 
-    add_heading_styled(doc, "Confirm you are in the right place", level=2)
-    add_para(doc, "Type:")
+    add_heading_styled(doc, "Confirm", level=2)
     add_code_block(
         doc,
         [
@@ -262,25 +253,20 @@ def build():
     )
     add_para(
         doc,
-        "You must see backend, frontend, and pyproject.toml. If not, you are in the wrong folder — "
-        "go back and open the terminal inside the unzipped project folder.",
+        "You must see backend, frontend, icims, ira, and pyproject.toml. "
+        "If you only see backend and frontend, you unzipped the old first-version ZIP — switch to SmartStart.zip.",
     )
 
     # --- Install & run ---
-    add_heading_styled(doc, "6. Install once, then start the app", level=1)
-    add_para(
-        doc,
-        "Stay in the same terminal. Use python or python3 — whichever worked in Section 4.",
-    )
+    add_heading_styled(doc, "6. Install once, then start the latest app", level=1)
 
     add_heading_styled(doc, "Step A — Install (first time only)", level=2)
     add_code_block(doc, 'python -m pip install -e ".[dev]"')
-    add_para(doc, "If that fails, try:")
+    add_para(doc, "If needed:")
     add_code_block(doc, 'python3 -m pip install -e ".[dev]"')
     add_para(
         doc,
-        "Wait until scrolling text stops and you get a blinking cursor again. "
-        "Keep the quotation marks around .[dev] — they matter on Windows.",
+        "Wait until the text stops scrolling. Keep the quotation marks around .[dev].",
     )
 
     add_heading_styled(doc, "Step B — Start SmartStart", level=2)
@@ -289,86 +275,106 @@ def build():
     add_code_block(doc, "python3 -m uvicorn backend.main:app --reload --port 8000")
     add_para(
         doc,
-        "When it works, the terminal mentions Uvicorn running on http://127.0.0.1:8000. "
-        "Leave this window open — closing it stops the app.",
+        "Leave this window open. You should see Uvicorn running on http://127.0.0.1:8000.",
     )
 
-    add_heading_styled(doc, "Step C — Open the Command Center", level=2)
-    add_para(doc, "In your browser, go to:")
+    add_heading_styled(doc, "Step C — Open the portal (latest UI)", level=2)
+    add_para(doc, "In your browser open:")
     add_code_block(doc, "http://127.0.0.1:8000/")
     add_para(
         doc,
-        "You should see the Employer Command Center (Dashboard, Alerts, Analytics, role views). "
-        "Optional API docs: http://127.0.0.1:8000/docs",
+        "You should see a Sign-in / portal page (title like “SmartStart — Sign in”), "
+        "not the old single Command Center table.",
     )
+    add_bullet(doc, " choose Employer, then open the Command Center", bold_prefix="Employer path —")
+    add_bullet(doc, " pick an Intern or FTE to open their experience", bold_prefix="Employee path —")
+    add_bullet(doc, " http://127.0.0.1:8000/ai (after employer sign-in)", bold_prefix="AI features —")
+    add_bullet(doc, " http://127.0.0.1:8000/docs", bold_prefix="API docs —")
     add_para(
         doc,
-        "To stop the app later: click the terminal and press Ctrl + C "
-        "(on Mac that is Control + C, not Command + C).",
+        "Stop the app later with Ctrl + C in the terminal (Control + C on Mac, not Command + C).",
+    )
+
+    # --- Optional companions ---
+    add_heading_styled(doc, "7. Optional — companion apps (still beginner-friendly)", level=1)
+    add_para(
+        doc,
+        "The main SmartStart site on port 8000 is enough for most demos. "
+        "If you want the extra practice websites, open a NEW terminal for each one, "
+        "cd into the same SmartStart folder, then run:",
+    )
+    add_code_block(
+        doc,
+        [
+            "python -m uvicorn icims.backend.main:app --reload --port 8100",
+            "python -m uvicorn servicenow.backend.main:app --reload --port 8200",
+            "python -m uvicorn jira.backend.main:app --reload --port 8300",
+            "python -m uvicorn preboarding.backend.main:app --reload --port 8500",
+        ],
+    )
+    add_para(doc, "Then open:")
+    add_bullet(doc, " http://127.0.0.1:8100/  (demo login hr.demo / hr-demo-2026)", bold_prefix="Mock iCIMS —")
+    add_bullet(doc, " http://127.0.0.1:8200/  (demo login it.demo / it-demo-2026)", bold_prefix="Mock ServiceNow —")
+    add_bullet(doc, " http://127.0.0.1:8300/  (demo login mgr.demo / mgr-demo-2026)", bold_prefix="Mock Jira —")
+    add_bullet(doc, " http://127.0.0.1:8500/  (Waters Welcome / Day-1 pack)", bold_prefix="Pre-boarding —")
+    add_para(
+        doc,
+        "IRA desktop companion (Windows-oriented): install once with "
+        'python -m pip install -e ".[ira]" then run python -m ira. '
+        "Skip this unless you specifically need the desktop companion.",
     )
 
     # --- Troubleshooting ---
-    add_heading_styled(doc, "7. Troubleshooting", level=1)
+    add_heading_styled(doc, "8. Troubleshooting", level=1)
+
+    add_heading_styled(doc, "Still seeing the old first-version dashboard", level=2)
+    add_bullet(doc, f"You extracted the wrong ZIP. Use {ZIP_NAME} from the docs folder.")
+    add_bullet(doc, "Close the old terminal, delete the old unzipped folder, extract again, reinstall, restart.")
+    add_bullet(doc, "Hard-refresh the browser (Ctrl + F5) after the new server is running.")
 
     add_heading_styled(doc, "“python is not recognized” / “command not found”", level=2)
     add_bullet(doc, "Try python3 instead of python.")
-    add_bullet(
-        doc,
-        "Windows: reinstall from python.org with “Add Python to PATH” checked, then reopen Command Prompt.",
-    )
+    add_bullet(doc, "Windows: reinstall Python with “Add Python to PATH” checked.")
 
-    add_heading_styled(doc, "Can’t find backend / pyproject.toml", level=2)
+    add_heading_styled(doc, "Wrong folder / missing icims or pyproject.toml", level=2)
     add_para(
         doc,
-        "You are still inside the ZIP, or in the wrong folder. Extract the ZIP fully, then open "
-        "the terminal inside the unzipped folder that contains backend and frontend.",
+        "cd into the unzipped SmartStart folder that contains backend AND icims. "
+        "Do not run commands from Desktop alone.",
     )
 
-    add_heading_styled(doc, "Install / pip permission errors", level=2)
+    add_heading_styled(doc, "pip permission errors", level=2)
     add_code_block(doc, 'python -m pip install --user -e ".[dev]"')
 
     add_heading_styled(doc, "Port 8000 already in use", level=2)
     add_code_block(doc, "python -m uvicorn backend.main:app --reload --port 8001")
-    add_para(doc, "Then open http://127.0.0.1:8001/ instead.")
+    add_para(doc, "Then open http://127.0.0.1:8001/")
 
     add_heading_styled(doc, "Browser can’t connect", level=2)
-    add_bullet(doc, "Keep the terminal running — do not close it while using the app.")
-    add_bullet(doc, "Use http://127.0.0.1:8000/ exactly (not https).")
+    add_bullet(doc, "Keep the uvicorn terminal open.")
+    add_bullet(doc, "Use http://127.0.0.1:8000/ (not https).")
 
     # --- Cheat sheet ---
-    add_heading_styled(doc, "8. Next time (cheat sheet)", level=1)
-    add_para(doc, "After the first install, you only need:")
-    add_numbered(doc, "Open Command Prompt (Windows) or Terminal (Mac).")
-    add_numbered(doc, "cd into the unzipped SmartStart folder (drag-and-drop the folder after typing cd ).")
-    add_numbered(doc, "Start the app:")
+    add_heading_styled(doc, "9. Next time (cheat sheet)", level=1)
+    add_numbered(doc, "Open Command Prompt / Terminal.")
+    add_numbered(doc, "cd into the unzipped SmartStart folder.")
+    add_numbered(doc, "Start:")
     add_code_block(doc, "python -m uvicorn backend.main:app --reload --port 8000")
-    add_numbered(doc, "Open http://127.0.0.1:8000/ in your browser.")
-    add_numbered(doc, "When done, press Ctrl + C in the terminal.")
-
-    # --- What you’ll see ---
-    add_heading_styled(doc, "9. What you will see", level=1)
-    add_bullet(doc, " table of synthetic “joiners” (new hires) and their onboarding state", bold_prefix="Dashboard —")
-    add_bullet(doc, " fake SLA / pending-task warnings", bold_prefix="Alerts —")
-    add_bullet(doc, " simple charts and KPIs", bold_prefix="Analytics —")
-    add_bullet(doc, " filter for HR, IT, or Manager", bold_prefix="Role views —")
-    add_para(doc, "All data is made-up practice data for the latest Layers 1–2 build.")
+    add_numbered(doc, "Open http://127.0.0.1:8000/ and use the portal.")
+    add_numbered(doc, "Stop with Ctrl + C when finished.")
 
     # --- Glossary ---
     add_heading_styled(doc, "10. Tiny glossary", level=1)
-    add_bullet(doc, " packed folder you already have; extract it before running.", bold_prefix="ZIP —")
-    add_bullet(doc, " free program that runs SmartStart (need 3.11+).", bold_prefix="Python —")
-    add_bullet(
-        doc,
-        " text window for commands (Command Prompt on Windows, Terminal on Mac).",
-        bold_prefix="Terminal —",
-    )
-    add_bullet(doc, " “change directory” — move into a folder.", bold_prefix="cd —")
-    add_bullet(doc, " address that means your own computer.", bold_prefix="127.0.0.1 —")
-    add_bullet(doc, " door number the app uses; open http://127.0.0.1:8000/", bold_prefix="Port 8000 —")
+    add_bullet(doc, f" the latest project pack ({ZIP_NAME}). Extract before running.", bold_prefix="ZIP —")
+    add_bullet(doc, " first screen of the latest build — Employer or Employee.", bold_prefix="Portal —")
+    add_bullet(doc, " free runtime for SmartStart (3.11+).", bold_prefix="Python —")
+    add_bullet(doc, " Command Prompt (Windows) or Terminal (Mac).", bold_prefix="Terminal —")
+    add_bullet(doc, " move into a folder.", bold_prefix="cd —")
+    add_bullet(doc, " your own computer’s address + door 8000.", bold_prefix="http://127.0.0.1:8000/ —")
 
     add_para(
         doc,
-        "If the dashboard opens in your browser, you are done — SmartStart is running.",
+        "Success check: the browser shows the latest Sign-in portal, not the old Layer-1/2-only Command Center.",
         italic=True,
     )
 

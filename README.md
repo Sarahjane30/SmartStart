@@ -29,11 +29,13 @@ API docs: http://127.0.0.1:8000/docs
 
 ### Absolute beginners (no Git / no VS Code)
 
-Step-by-step Word guide for Windows and Mac (assumes you already have the project ZIP):
+Use the **latest** pack (Layers 1–4 portal — not the early Layer 1–2-only `main` tree):
 
-[`docs/SmartStart_Beginner_Run_Guide.docx`](docs/SmartStart_Beginner_Run_Guide.docx)
+- ZIP: [`docs/SmartStart.zip`](docs/SmartStart.zip)
+- Guide: [`docs/SmartStart_Beginner_Run_Guide.docx`](docs/SmartStart_Beginner_Run_Guide.docx)
 
-Extract the ZIP → install Python if needed → run the commands in the doc → open http://127.0.0.1:8000/
+Extract `SmartStart.zip` → install Python if needed → follow the Word doc → open http://127.0.0.1:8000/  
+You should see the **Sign-in portal** (Employer / Employee), not the old Command Center-only first version.
 
 ## Layer 2 API
 

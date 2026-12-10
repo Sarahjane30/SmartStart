@@ -116,7 +116,7 @@
 
   /* ---------- typography ---------- */
 
-  const FONT = "Inter, system-ui, sans-serif";
+  const FONT = "'Instrument Sans', system-ui, sans-serif";
   const MONO = '"IBM Plex Mono", ui-monospace, monospace';
 
   function setTrack(c, px) {

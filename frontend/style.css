@@ -3526,8 +3526,17 @@ body:has(.joiner-drawer:not([hidden])) .nia-launcher { right: calc(min(440px, 10
 
 body.wm-lock { overflow: hidden; }
 .wm {
-  position: fixed; inset: 0; z-index: 2000; background: #02040b; color: #e8eeff;
-  font-family: Inter, system-ui, sans-serif; opacity: 0; transition: opacity 0.45s ease;
+  --wm-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --wm-sans: "Instrument Sans", system-ui, sans-serif;
+  --wm-serif: "Instrument Serif", Georgia, serif;
+  --wm-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --wm-ink: #07080b;
+  --wm-ivory: #f3efe8;
+  --wm-mute: rgba(243, 239, 232, 0.62);
+  --wm-line: rgba(243, 239, 232, 0.16);
+  --wm-accent: #6fdcff;
+  position: fixed; inset: 0; z-index: 2000; background: var(--wm-ink); color: var(--wm-ivory);
+  font-family: var(--wm-sans); opacity: 0; transition: opacity 0.45s ease;
   /* clip, not hidden: the oversized grain layer would otherwise make this a scroll container,
      and any scrollIntoView on a control would drag the whole scene off-screen */
   overflow: clip;
@@ -3535,18 +3544,17 @@ body.wm-lock { overflow: hidden; }
 .wm.is-open { opacity: 1; }
 .wm::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.4) 100%);
 }
 .wm button { font: inherit; }
 .wm-bg {
   position: absolute; left: 0; top: 0; width: 100vmax; height: 100vmax; pointer-events: none; will-change: transform;
-  background: radial-gradient(closest-side, #0d1a42 0%, #060c22 45%, #02040b 100%);
+  background: var(--wm-ink);
 }
 .wm .wm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: none; border: 0; border-radius: 0; }
 .wm-grain {
-  position: absolute; inset: -50%; pointer-events: none; z-index: 2; opacity: 0.085; mix-blend-mode: overlay;
+  position: absolute; inset: -50%; pointer-events: none; z-index: 2; opacity: 0.05; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: wmGrain 1.2s steps(6) infinite;
 }
 @keyframes wmGrain {
   0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
@@ -3589,7 +3597,7 @@ body.wm-lock { overflow: hidden; }
 .wm-intro-kicker { font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: #60d6ff; margin: 0 0 0.9rem; }
 .wm-intro h1 {
   margin: 0; font-size: clamp(3.4rem, 8.6vw, 8.2rem); line-height: 0.88; font-weight: 800; letter-spacing: -0.045em; text-transform: uppercase;
-  background: linear-gradient(180deg, #ffffff 30%, #8ea6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: #f3efe8;
 }
 .wm-intro-sub { margin: 1.1rem 0 1.4rem; max-width: 30rem; color: rgba(215, 226, 255, 0.72); font-size: 1rem; line-height: 1.6; }
 .wm-intro-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -3770,7 +3778,7 @@ body.wm-lock { overflow: hidden; }
 .wr {
   position: fixed; inset: 0; z-index: 2600; background: #000; overflow: clip; opacity: 0;
   transition: opacity 0.5s ease; touch-action: none; user-select: none; -webkit-user-select: none;
-  font-family: Inter, system-ui, sans-serif; color: #fff;
+  font-family: var(--wm-sans); color: #fff;
 }
 .wr.is-open { opacity: 1; }
 .wr.is-closing { opacity: 0; pointer-events: none; }
@@ -3804,7 +3812,7 @@ body.wm-lock { overflow: hidden; }
 .wr-rail { position: absolute; right: 26px; top: 64px; bottom: 64px; width: 9px; }
 .wr-rail::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; background: rgba(200, 220, 255, 0.12); }
 .wr-rail-fill {
-  position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; background: linear-gradient(#60d6ff, #aa80ff 60%, #ff60c4);
+  position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; background: rgba(243, 239, 232, 0.35);
   transform-origin: top; transform: scaleY(0);
 }
 .wr-rail b {
@@ -3849,7 +3857,7 @@ body.wm-lock { overflow: hidden; }
 .wm-stat { display: flex; align-items: baseline; gap: 0.7rem; margin: 0.2rem 0 0.6rem; }
 .wm-stat strong {
   font-size: 3.1rem; font-weight: 800; letter-spacing: -0.03em;
-  background: linear-gradient(180deg, #fff, #8ea6ff); -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: #f3efe8;
 }
 .wm-stat span { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(210, 222, 255, 0.6); }
 .wm-sites { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
@@ -4231,7 +4239,7 @@ body.wm-lock { overflow: hidden; }
 }
 
 /* ---------- What is Waters · opening on the globe ---------- */
-/* Type system: display (Inter, tight) for statements, Instrument Serif italic for the accent words,
+/* Type system: display (var(--wm-sans), tight) for statements, Instrument Serif italic for the accent words,
    mono only for kickers and the scale readout. Sizes are bound by width AND height so 1366×768 holds. */
 .wm-open {
   --open-left: clamp(3.5rem, 6.2vw, 7.5rem);
@@ -4254,11 +4262,11 @@ body.wm-lock { overflow: hidden; }
 .wm-open-skip { display: none; }
 .wm.is-opening .wm-open-skip {
   display: inline-flex; cursor: pointer; padding: 0.42rem 0.8rem; border-radius: 999px;
-  border: 1px solid rgba(160, 190, 255, 0.18); background: rgba(8, 14, 36, 0.3); color: rgba(223, 231, 255, 0.72);
-  font-family: "IBM Plex Mono", monospace !important; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+  border: 1px solid var(--wm-line); background: transparent; color: var(--wm-mute);
+  font-family: var(--wm-mono) !important; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
   transition: color 0.25s, border-color 0.25s;
 }
-.wm.is-opening .wm-open-skip:hover { color: #fff; border-color: rgba(96, 214, 255, 0.6); }
+.wm.is-opening .wm-open-skip:hover { color: var(--wm-ivory); border-color: var(--wm-ivory); }
 .wm-open-skip:focus-visible { outline: 2px solid #60d6ff; outline-offset: 3px; }
 
 /* The story is a real scrolling element over the canvas: momentum, keyboard and backwards scrolling are native. */
@@ -4273,10 +4281,10 @@ body.wm-lock { overflow: hidden; }
 .wm-open-line {
   --k: 0; --r: 0; --x: 0;
   position: absolute; left: var(--open-left); top: 50%; margin: 0; max-width: 54vw;
-  font-family: Inter, system-ui, sans-serif; font-size: var(--f-side); line-height: 0.98; font-weight: 600;
-  letter-spacing: -0.045em; color: #eef3ff; visibility: hidden; opacity: var(--k);
+  font-family: var(--wm-display); font-size: var(--f-side); line-height: 0.98; font-weight: 600;
+  letter-spacing: -0.04em; color: var(--wm-ivory); visibility: hidden; opacity: var(--k);
   transform: translate3d(0, calc(-50% - var(--x) * 9vh), 0);
-  font-kerning: normal; font-feature-settings: "ss01", "cv11";
+  font-kerning: normal; font-optical-sizing: auto;
 }
 .wm-open-line .ln { display: block; overflow: hidden; padding: 0 0.12em 0.1em 0; margin-bottom: -0.1em; white-space: nowrap; }
 .wm-open-line .w {
@@ -4287,97 +4295,85 @@ body.wm-lock { overflow: hidden; }
 }
 .wm-open-line em { font-style: normal; }
 .wm-open-line em .w {
-  font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
-  font-size: 1.1em; line-height: 0.9; letter-spacing: -0.012em; padding-right: 0.04em;
-  color: transparent; -webkit-background-clip: text; background-clip: text; text-shadow: none;
-  background-image: linear-gradient(100deg, #8fe6ff 0%, #60d6ff 30%, #6f8dff 65%, #b993ff 100%);
+  font-family: var(--wm-serif); font-style: italic; font-weight: 400;
+  font-size: 1.12em; line-height: 0.9; letter-spacing: -0.01em; padding-right: 0.04em;
+  color: var(--wm-ivory); text-shadow: none;
 }
 .wm-open-line .wm-open-kick {
   display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.3rem; overflow: hidden;
-  font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 500; line-height: 1;
-  letter-spacing: 0.2em; text-transform: uppercase; color: #60d6ff; text-shadow: none;
+  font-family: var(--wm-mono); font-size: 0.72rem; font-weight: 500; line-height: 1;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--wm-accent); text-shadow: none;
 }
 .wm-open-kick::before { content: ""; width: calc(2.4rem * var(--k)); height: 1px; background: currentColor; flex: none; }
 .wm-open-kick .w { transform: none; opacity: var(--w); }
 
-.wm-open-line.is-hero { font-size: var(--f-hero); line-height: 0.9; letter-spacing: -0.055em; font-weight: 650; top: 51%; }
+.wm-open-line.is-hero { font-size: var(--f-hero); line-height: 0.9; letter-spacing: -0.045em; font-weight: 600; top: 51%; }
 .wm-open-line.is-q { font-size: calc(var(--f-hero) * 0.84); }
 .wm-open-line.is-side.is-r { left: auto; right: var(--open-right); }
 .wm-open-line.is-wide { font-size: var(--f-wide); line-height: 1.02; }
 .wm-open-line.is-statement {
-  top: auto; bottom: 8.5vh; font-size: var(--f-statement); line-height: 0.92; letter-spacing: -0.055em; font-weight: 650;
+  top: auto; bottom: 8.5vh; font-size: var(--f-statement); line-height: 0.92; letter-spacing: -0.045em; font-weight: 600;
   max-width: 80vw; transform: translate3d(0, calc(var(--x) * -9vh), 0);
 }
 .wm-open-line.is-caption {
-  top: auto; bottom: 8.5vh; font-size: var(--f-caption); line-height: 1.04; letter-spacing: -0.04em; font-weight: 560;
+  top: auto; bottom: 8.5vh; font-size: var(--f-caption); line-height: 1.04; letter-spacing: -0.035em; font-weight: 560;
   max-width: 64vw; transform: translate3d(0, calc(var(--x) * -7vh), 0);
 }
 .wm-open-line.is-top {
-  top: 10.5vh; font-size: var(--f-top); line-height: 1.04; letter-spacing: -0.04em; font-weight: 560;
+  top: 10.5vh; font-size: var(--f-top); line-height: 1.04; letter-spacing: -0.035em; font-weight: 560;
   max-width: 64vw; transform: translate3d(0, calc(var(--x) * -6vh), 0);
 }
 .wm-open-line.is-top .wm-open-kick { margin-bottom: 1rem; }
 .wm-open-kick.is-div { overflow: visible; margin-bottom: 1.2rem; }
 .wm-open-div {
   display: inline-block; padding: 0.38rem 0.95rem 0.42rem; border-radius: 999px;
-  font-family: Inter, system-ui, sans-serif; font-size: clamp(1.15rem, 1.65vw, 1.6rem); font-weight: 700; line-height: 1;
-  letter-spacing: 0.02em; text-transform: none; color: #fff;
-  border: 1px solid rgba(120, 210, 255, 0.6);
-  background: linear-gradient(100deg, rgba(96, 214, 255, 0.26), rgba(111, 141, 255, 0.2) 55%, rgba(170, 128, 255, 0.24));
-  box-shadow: 0 0 26px rgba(96, 214, 255, 0.28), inset 0 0 14px rgba(96, 214, 255, 0.12);
+  font-family: var(--wm-display); font-size: clamp(1.15rem, 1.65vw, 1.6rem); font-weight: 600; line-height: 1;
+  letter-spacing: -0.01em; text-transform: none; color: var(--wm-ink);
+  border: 0; background: var(--wm-ivory); box-shadow: none;
 }
 .wm-open-div { opacity: clamp(0, calc(var(--r, 1) * 2.5), 1); }
-.wm.is-brand .wm-open-div { color: var(--wm-brand-deep); border-color: var(--wm-brand); background: rgba(0, 120, 200, 0.1); box-shadow: none; }
+.wm.is-brand .wm-open-div { color: #fff; background: var(--wm-brand-deep); }
 .wm-open-line.is-centre, .wm-open-line.is-reveal {
-  left: 50%; text-align: center; max-width: 86vw; letter-spacing: -0.05em; font-weight: 650;
+  left: 50%; text-align: center; max-width: 86vw; letter-spacing: -0.04em; font-weight: 600;
   transform: translate3d(-50%, calc(-50% - var(--x) * 8vh), 0);
 }
 .wm-open-line.is-centre { top: 44%; font-size: var(--f-centre); line-height: 0.96; }
 .wm-open-line.is-reveal { top: calc(50% + 17vh); font-size: var(--f-reveal); line-height: 0.95; }
 .wm-open-line.is-reveal strong { font-weight: 750; }
 .wm-open-line.is-reveal strong .w {
-  color: transparent; -webkit-background-clip: text; background-clip: text; text-shadow: none;
-  background-image: linear-gradient(180deg, #ffffff 20%, #60d6ff 100%);
+  color: var(--wm-ivory); text-shadow: none;
 }
 
 /* Inspect note: follows whatever the visitor hovers or pins on the canvas. */
 .wm-open-note {
   position: absolute; left: 0; top: 0; width: min(21rem, 27vw); padding: 0.95rem 1.1rem 1.05rem;
-  border-radius: 14px; border: 1px solid rgba(96, 214, 255, 0.28); background: rgba(7, 12, 32, 0.74);
+  border-radius: 12px; border: 1px solid var(--wm-line); background: rgba(10, 11, 14, 0.82);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 18px 50px rgba(2, 6, 20, 0.5);
   opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.45s var(--ease-out), border-color 0.25s;
 }
 .wm-open-note.is-on { opacity: 1; }
-.wm-open-note.is-pinned { border-color: rgba(170, 128, 255, 0.6); }
-.wm-open-note b { display: block; margin-bottom: 0.35rem; font-family: Inter, sans-serif; font-size: 1.02rem; font-weight: 650; letter-spacing: -0.015em; color: #f1f5ff; }
-.wm-open-note span { display: block; font-family: Inter, sans-serif; font-size: 0.9rem; line-height: 1.45; color: rgba(215, 226, 255, 0.8); }
+.wm-open-note.is-pinned { border-color: var(--wm-accent); }
+.wm-open-note b { display: block; margin-bottom: 0.35rem; font-family: var(--wm-sans); font-family: var(--wm-display); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em; color: var(--wm-ivory); }
+.wm-open-note span { display: block; font-family: var(--wm-sans); font-size: 0.9rem; line-height: 1.5; color: var(--wm-mute); }
 
 .wm-open-cue {
-  --k: 0; position: absolute; left: 50%; bottom: 3.2vh; display: flex; flex-direction: column; align-items: center; gap: 0.55rem;
-  transform: translateX(-50%); opacity: var(--k); visibility: hidden;
-  font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(215, 226, 255, 0.68);
+  --k: 0; position: absolute; left: var(--open-left); bottom: 4.4vh; display: flex; flex-direction: row; align-items: center; gap: 0.9rem;
+  opacity: var(--k); visibility: hidden;
+  font-family: var(--wm-mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wm-mute);
 }
-.wm-open-cue i { width: 1px; height: 34px; overflow: hidden; position: relative; background: rgba(160, 190, 255, 0.16); }
+.wm-open-cue i { order: -1; width: 1px; height: 30px; overflow: hidden; position: relative; background: var(--wm-line); }
 .wm-open-cue i::after {
   content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 14px;
-  background: linear-gradient(180deg, transparent, #60d6ff); animation: wmCue 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  background: var(--wm-accent); animation: wmCue 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 }
-@keyframes wmCue { from { transform: translateY(-14px); } to { transform: translateY(34px); } }
+@keyframes wmCue { from { transform: translateY(-14px); } to { transform: translateY(30px); } }
 .wm.is-opening .wm-canvas { cursor: grab; }
-.wm-rail-open span { color: #aa80ff; }
+.wm-rail-open span { color: var(--wm-ivory); }
 .wm-open-cue .is-touch { display: none; }
 @media (hover: none) {
   .wm-open-cue .is-desk { display: none; }
   .wm-open-cue .is-touch { display: inline; }
 }
-.wm-open-scale {
-  --k: 0; position: absolute; left: var(--open-left); top: 1.55rem; display: flex; align-items: baseline; gap: 0.8rem; visibility: hidden; opacity: var(--k);
-  font-family: "IBM Plex Mono", monospace; color: rgba(215, 226, 255, 0.55); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
-}
-.wm-open-scale b { font-family: Inter, sans-serif; font-weight: 500; font-size: 1.3rem; letter-spacing: -0.02em; text-transform: none; color: #eef3ff; font-variant-numeric: tabular-nums; }
-.wm-open-scale sup { font-size: 0.55em; color: #60d6ff; margin-left: 0.05em; }
-.wm-open-scale em { font-style: normal; color: #aa80ff; opacity: 0; transform: translateY(4px); transition: opacity 0.4s, transform 0.4s; }
-.wm-open-scale em.is-on { opacity: 1; transform: none; }
 
 /* Scene rail: a scroll position you can see, and a tick per scene you can click. */
 .wm-open-progress {
@@ -4385,18 +4381,18 @@ body.wm-lock { overflow: hidden; }
   pointer-events: auto; padding: 0.4rem 0;
 }
 .wm-open-progress i {
-  position: absolute; right: 3px; top: 0.4rem; bottom: 0.4rem; width: 1px; background: rgba(160, 190, 255, 0.14); overflow: hidden;
+  position: absolute; right: 3px; top: 0.4rem; bottom: 0.4rem; width: 1px; background: var(--wm-line); overflow: hidden;
 }
 .wm-open-progress i::after {
-  content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #60d6ff, #aa80ff);
+  content: ""; position: absolute; inset: 0; background: var(--wm-ivory);
   transform-origin: top; transform: scaleY(var(--p, 0));
 }
 .wm-open-progress button {
   position: relative; display: flex; align-items: center; gap: 0.7rem; padding: 0; border: 0; background: none; cursor: pointer;
-  font: 500 0.62rem/1 "IBM Plex Mono", monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(215, 226, 255, 0.4);
+  font: 500 0.62rem/1 var(--wm-mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 232, 0.4);
 }
 .wm-open-progress button::after {
-  content: ""; width: 7px; height: 7px; border-radius: 50%; background: #0a1230; border: 1px solid rgba(160, 190, 255, 0.4);
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--wm-ink); border: 1px solid rgba(243, 239, 232, 0.4);
   transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.4s var(--ease-out);
 }
 .wm-open-progress em, .wm-open-progress span {
@@ -4406,11 +4402,11 @@ body.wm-lock { overflow: hidden; }
 .wm-open-progress button.is-on span { opacity: 1; transform: translate3d(0, -50%, 0); }
 .wm-open-progress:hover span { opacity: 0 !important; }
 .wm-open-progress:hover em, .wm-open-progress button:focus-visible em { opacity: 1; transform: translate3d(0, -50%, 0); }
-.wm-open-progress button.is-on { color: #e9f3ff; }
-.wm-open-progress button.is-on::after { background: #60d6ff; border-color: #60d6ff; box-shadow: 0 0 12px rgba(96, 214, 255, 0.8); transform: scale(1.25); }
+.wm-open-progress button.is-on { color: var(--wm-ivory); }
+.wm-open-progress button.is-on::after { background: var(--wm-accent); border-color: var(--wm-accent); box-shadow: none; transform: scale(1.25); }
 .wm-open-progress button:hover { color: #fff; }
 .wm-open-progress button:focus-visible { outline: none; }
-.wm-open-progress button:focus-visible::after { box-shadow: 0 0 0 3px rgba(96, 214, 255, 0.45); }
+.wm-open-progress button:focus-visible::after { box-shadow: 0 0 0 3px rgba(111, 220, 255, 0.45); }
 
 @media (min-width: 1600px) {
   .wm-open-note { width: min(23rem, 24vw); }
@@ -4428,10 +4424,8 @@ body.wm-lock { overflow: hidden; }
   .wm-open-line.is-reveal { top: calc(52% + 4.8rem); }
   .wm-open-note { width: auto; left: 1rem; right: 1rem; transform: none !important; top: auto; bottom: 1rem; }
   .wm-open-progress { right: 0.7rem; gap: 0.7rem; }
-  .wm-open-scale { left: 1.1rem; top: 4.4rem; bottom: auto; }
-  .wm-open-scale b { font-size: 1.1rem; }
-  .wm-open-cue { bottom: 2.8vh; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .wm-open-line { transform: translate3d(0, -50%, 0); }
   .wm-open-line.is-statement, .wm-open-line.is-caption, .wm-open-line.is-top { transform: none; }

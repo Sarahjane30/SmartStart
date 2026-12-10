@@ -9,7 +9,7 @@
   const { TAU, DEG, v, lerp, clamp, rgba } = G;
   const cx = () => kit.ctx;
 
-  const FONT = "Inter, system-ui, sans-serif";
+  const FONT = "'Instrument Sans', system-ui, sans-serif";
   const MONO = '"IBM Plex Mono", ui-monospace, monospace';
   const WHITE = [255, 255, 255];
   const INK = [200, 216, 245];

@@ -16,7 +16,7 @@
   const BLUE = [112, 150, 255];
   const MAGENTA = [255, 96, 196];
   const cx = () => kit.ctx;
-  const FONT = "Inter, system-ui, sans-serif";
+  const FONT = "'Instrument Sans', system-ui, sans-serif";
 
   let seed = 90210;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;

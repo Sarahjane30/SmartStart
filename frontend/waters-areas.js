@@ -10,7 +10,7 @@
   const W = 1000;
   const H = 600;
   const MONO = '"IBM Plex Mono", ui-monospace, monospace';
-  const SANS = '"Inter", system-ui, sans-serif';
+  const SANS = '"Instrument Sans", system-ui, sans-serif';
   const hash = (m, s) => {
     const v = Math.sin(m * s) * 43758.5453;
     return v - Math.floor(v);

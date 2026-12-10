@@ -12,13 +12,13 @@
   const THEME_KEY = "wm-theme-brand";
   const PALETTE = {
     night: {
-      cyan: [96, 214, 255],
-      blue: [96, 136, 255],
-      violet: [170, 128, 255],
-      ice: [218, 232, 255],
-      mint: [112, 238, 208],
+      cyan: [111, 220, 255],
+      blue: [146, 174, 214],
+      violet: [255, 170, 124],
+      ice: [243, 239, 232],
+      mint: [128, 226, 196],
       amber: [255, 198, 120],
-      steel: [150, 165, 196],
+      steel: [158, 164, 176],
     },
     /* Sampled from Waters corporate brand art: #0077BB white→blue field */
     brand: {
@@ -784,16 +784,17 @@
     ];
     const pc = project(P);
     ctx.globalCompositeOperation = "lighter";
-    glow(pc.x, pc.y, R * pc.s * 1.35, C.blue, 0.2 * a);
+    const gridCol = o.calm ? C.ice : C.blue;
+    if (!o.calm) glow(pc.x, pc.y, R * pc.s * 1.35, C.blue, 0.2 * a);
     for (let lat = -60; lat <= 60; lat += 30) {
       const pts = [];
       for (let i = 0; i <= 64; i += 1) pts.push(project(sph(lat * DEG, (i / 64) * TAU)));
-      strokePts(pts, C.blue, 0.32 * a, 0.9, pc.z, 0.12);
+      strokePts(pts, gridCol, (o.calm ? 0.14 : 0.32) * a, 0.9, pc.z, 0.12);
     }
     for (let m = 0; m < 12; m += 1) {
       const pts = [];
       for (let i = 0; i <= 48; i += 1) pts.push(project(sph(-90 * DEG + (i / 48) * Math.PI, (m / 12) * TAU)));
-      strokePts(pts, C.blue, 0.22 * a, 0.8, pc.z, 0.1);
+      strokePts(pts, gridCol, (o.calm ? 0.1 : 0.22) * a, 0.8, pc.z, 0.1);
     }
     if (o.dots !== false) for (const d of GLOBE_DOTS) {
       const p = project(add(P, [
@@ -804,7 +805,7 @@
       if (p.z < pc.z - 0.1) continue;
       dot(p.x, p.y, 0.012 * p.s, C.ice, 0.35 * a);
     }
-    strokePts(ring(P, R * 1.28, 1.2, 0.35, S.t * 0.2, 80), C.cyan, 0.3 * a, 1, pc.z, 0.15);
+    if (!o.calm) strokePts(ring(P, R * 1.28, 1.2, 0.35, S.t * 0.2, 80), C.cyan, 0.3 * a, 1, pc.z, 0.15);
     if (o.sites === false) return R;
 
     const sites = S.data?.components.find((c) => c.id === "world")?.sites || [];
@@ -1298,11 +1299,9 @@
     cue: $(".wm-open-cue"),
     bar: $(".wm-open-progress i"),
     rail: $(".wm-open-progress"),
-    scale: $(".wm-open-scale"),
     scroll: $(".wm-open-scroll"),
     note: $(".wm-open-note"),
   };
-  const SCALE_MARKS = { 7: "Earth", "-2": "Everyday objects", "-9": "Molecules" };
 
   // What hovering (or clicking) an inspectable element explains. Deliberately generic and accurate.
   const OPEN_NOTES = {
@@ -1352,13 +1351,6 @@
     el.style.setProperty("--n", i);
   }
   opEls.lines.forEach(splitWords);
-
-  function scaleExp(p) {
-    if (p < 0.08) return 7;
-    if (p < 0.1035) return Math.round(lerp(7, -2, sm((p - 0.08) / 0.0235)));
-    if (p < 0.375) return -2;
-    return Math.round(lerp(-2, -9, sm((p - 0.375) / 0.022)));
-  }
 
   function openLayout() {
     if (S.narrow) {
@@ -1463,8 +1455,8 @@
       const br = 1 + 0.018 * Math.sin(S.t * 0.9 + seed * TAU) * live;
       return {
         w: [br * (d[0] * OP.cs - d[2] * OP.sn), br * d[1], br * (d[0] * OP.sn + d[2] * OP.cs)],
-        col: seed < 0.1 ? C.cyan : seed > 0.94 ? C.violet : C.ice,
-        size: seed < 0.1 ? 0.016 : 0.011,
+        col: seed < 0.07 ? C.cyan : C.ice,
+        size: seed < 0.07 ? 0.015 : 0.011,
         a: 1,
         globe: true,
       };
@@ -1618,7 +1610,7 @@
     }
     setScrollProgress(at);
     opEls.scroll?.focus({ preventScroll: true });
-    opEls.lines.concat([opEls.cue, opEls.scale]).forEach((el) => {
+    opEls.lines.concat([opEls.cue]).forEach((el) => {
       if (el) el._k = -1;
     });
   }
@@ -1709,12 +1701,25 @@
     if (OP.target >= 0.999 && OP.p > 0.997) endOpening(true);
   }
 
+  // The prologue globe is sized to a safe frame: below the header, right of the headline, left of the progress rail.
+  function globeFrame() {
+    const top = 92;
+    const bottom = 84;
+    const x0 = S.w * 0.43;
+    const x1 = S.w - Math.max(120, S.w * 0.09);
+    const r = Math.max(60, Math.min((S.h - top - bottom) / 2, (x1 - x0) / 2));
+    return { r, cx: (x0 + x1) / 2, cy: (top + S.h - bottom) / 2 };
+  }
+
   // Each keyframe's camera, plus slow movement while the visitor scrolls through it.
   function kfCamera(k) {
     const K = KF[k];
     const t = sm(localT(k));
     if (S.narrow) return { zoom: K.s === "core" ? 0.78 : K.zoom * 1.85, sx: 0, sy: -0.04 };
-    if (K.s === "globe") return { zoom: K.zoom * lerp(1, 1.16, t), sx: lerp(K.sx, 0.235, t), sy: lerp(K.sy, -0.015, t) };
+    if (K.s === "globe") {
+      const g = globeFrame();
+      return { zoom: (g.r / S.unit / 1.06) * lerp(1, 1.06, t), sx: (g.cx - S.w / 2) / S.w, sy: (g.cy - S.h / 2) / S.h };
+    }
     if (K.s === "core") {
       const out = sm((OP.p - 0.975) / 0.025);
       return { zoom: lerp(K.zoom, 1, out), sx: 0, sy: lerp(K.sy, 0, out) };
@@ -1748,7 +1753,7 @@
     if (a <= 0.01) return;
     ctx.globalCompositeOperation = "source-over";
     const size = opts.size || openLabelSize(opts.scale || 1);
-    ctx.font = opts.sans ? `${opts.weight || 500} ${size}px Inter, system-ui, sans-serif` : `${opts.weight || 500} ${size}px 'IBM Plex Mono', monospace`;
+    ctx.font = opts.sans ? `${opts.weight || 500} ${size}px 'Instrument Sans', system-ui, sans-serif` : `${opts.weight || 500} ${size}px 'IBM Plex Mono', monospace`;
     ctx.textAlign = opts.align || "center";
     ctx.textBaseline = "middle";
     const track = opts.track != null ? opts.track : opts.sans ? "-0.2px" : opts.upper === false ? "0.5px" : "2.2px";
@@ -2209,7 +2214,7 @@
       ctx.beginPath();
       ctx.arc(c.x, c.y, 9 + ring * 18, 0, TAU);
       ctx.stroke();
-      canvasLabel("Positive: microbes detected", c.x + 18, c.y + annot * 1.3, pw, { sans: true, size: annot, weight: 600, align: "start", col: C.ice });
+      canvasLabel("Positive: microbes detected", c.x - 20, c.y - annot * 1.5, pw, { sans: true, size: annot, weight: 600, align: "end", col: C.ice });
       OP.hits.push({ id: "positive", cx: c.x, cy: c.y, r: 28, slot: "tr" });
     }
     const iw = sm((T - 0.72) / 0.14) * a;
@@ -2310,7 +2315,7 @@
     const appear = reduce ? 1 : ease(OP.age / 2.2);
     const live = reduce ? 0 : 1;
     const globeW = weightOf(KI.globe);
-    const R = drawGlobe([0, 0, 0], appear * globeW, 1 / 0.58, { dots: false, sites: false });
+    const R = drawGlobe([0, 0, 0], appear * globeW, 1 / 0.58, { dots: false, sites: false, calm: true });
     OP.cs = Math.cos(S.globeSpin);
     OP.sn = Math.sin(S.globeSpin);
     const pc = project([0, 0, 0]);
@@ -2470,14 +2475,9 @@
       ctx.beginPath();
       ctx.arc(OP.lx, OP.ly, lensR, 0, TAU);
       ctx.clip();
-      ctx.fillStyle = `rgba(4, 9, 28, ${0.72 * lw})`;
+      ctx.fillStyle = `rgba(7, 8, 11, ${0.9 * lw})`;
       ctx.fillRect(OP.lx - lensR, OP.ly - lensR, lensR * 2, lensR * 2);
       ctx.globalCompositeOperation = "lighter";
-      const g = ctx.createRadialGradient(OP.lx, OP.ly, 0, OP.lx, OP.ly, lensR);
-      g.addColorStop(0, rgba(C.blue, 0.16 * lw));
-      g.addColorStop(1, rgba(C.blue, 0));
-      ctx.fillStyle = g;
-      ctx.fillRect(OP.lx - lensR, OP.ly - lensR, lensR * 2, lensR * 2);
       for (const q of lensPts) {
         const rr = S.narrow ? 4.2 : 5.6;
         const rot = q.seed * TAU + S.t * 0.6 * live;
@@ -2497,7 +2497,7 @@
       }
       ctx.restore();
       ctx.globalCompositeOperation = "lighter";
-      ctx.strokeStyle = rgba(C.cyan, 0.6 * lw);
+      ctx.strokeStyle = rgba(C.ice, 0.55 * lw);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(OP.lx, OP.ly, lensR, 0, TAU);
@@ -2512,7 +2512,21 @@
       }
       const hint = lw * clamp(1 - OP.moved / 900, 0, 1) * clamp((OP.age - 1.6) / 1, 0, 1);
       const cue = openLabelSize(0.95);
-      canvasLabel(hasPtr || S.narrow ? "Look closer" : "Look closer · move me", OP.lx, OP.ly + lensR + cue + 12, 0.9 * hint, { size: cue });
+      if (hint > 0.01) {
+        const text = hasPtr || S.narrow ? "LOOK CLOSER" : "LOOK CLOSER · MOVE ME";
+        ctx.globalCompositeOperation = "source-over";
+        ctx.font = `500 ${cue}px 'IBM Plex Mono', monospace`;
+        if ("letterSpacing" in ctx) ctx.letterSpacing = "2.2px";
+        const tw = ctx.measureText(text).width + 28;
+        if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+        const ly = OP.ly + lensR + cue + 14;
+        ctx.fillStyle = `rgba(7, 8, 11, ${0.88 * hint})`;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(OP.lx - tw / 2, ly - cue * 0.95, tw, cue * 1.9, cue);
+        else ctx.rect(OP.lx - tw / 2, ly - cue * 0.95, tw, cue * 1.9);
+        ctx.fill();
+        canvasLabel(text, OP.lx, ly, 0.9 * hint, { size: cue });
+      }
     }
 
     if (live && near.length > 1) {
@@ -2818,18 +2832,6 @@
         opEls.rail._on = on;
         opEls.ticks.forEach((b, i) => b.classList.toggle("is-on", i === on));
       }
-    }
-    if (opEls.scale) {
-      const n = scaleExp(p);
-      if (opEls.scale._n !== n) {
-        opEls.scale._n = n;
-        opEls.scale.querySelector("b").innerHTML = `≈ 10<sup>${n < 0 ? "−" + -n : n}</sup> m`;
-        const mark = SCALE_MARKS[n];
-        const em = opEls.scale.querySelector("em");
-        if (mark) em.textContent = mark;
-        em.classList.toggle("is-on", !!mark);
-      }
-      setOpenK(opEls.scale, ready * (1 - sm((p - 0.393) / 0.021)));
     }
     setOpenK(opEls.cue, clamp((OP.age - 2.4) / 1, 0, 1) * (1 - sm(p / 0.04)));
     opEls.bar.style.setProperty("--p", p.toFixed(4));

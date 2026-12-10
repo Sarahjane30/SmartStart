@@ -5780,3 +5780,15 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
   .wm-pf-step svg, .wm-pf-wheel { height: 16vh; }
   .wm-pf-wheel i { display: none; }
 }
+
+.wm-life .wm-pf-step svg { height: min(22vh, 9.5rem); }
+.wm-life .wm-pf-step figcaption b { font-size: 1.05rem; }
+.wm-life-end {
+  margin: 5vh 0 0; font-family: var(--wm-display); font-size: clamp(1.25rem, min(2vw, 3.6vh), 2.1rem); font-weight: 600; letter-spacing: -0.03em;
+  opacity: clamp(0, calc(var(--s) * 5 - 3.6), 1); transform: translate3d(0, calc((1 - clamp(0, calc(var(--s) * 5 - 3.6), 1)) * 14px), 0);
+}
+.wm-life-end em {
+  font-family: var(--wm-serif); font-style: italic; font-weight: 400; font-size: 1.1em; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(100deg, #8fe6ff 0%, #60d6ff 30%, #6f8dff 65%, #b993ff 100%);
+}
+.wm-life .wm-pf-row { flex: none; }

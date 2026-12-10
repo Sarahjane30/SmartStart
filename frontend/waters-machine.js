@@ -972,15 +972,17 @@
   };
   // The timeline above was authored on [0, 1]; TL opens two gaps in it for the DOM interludes
   // (the jigsaw before the divisions, then markets and PFAS before the Waters reveal).
-  const TL = (x) => (x < 0 || x > 1 ? x : (x + (x >= 0.53 ? 0.06 : 0) + (x >= 0.93 ? 0.16 : 0)) / 1.22);
+  const TL = (x) => (x < 0 || x > 1 ? x : (x + 0.12 + (x >= 0.53 ? 0.06 : 0) + (x >= 0.93 ? 0.07 : 0)) / 1.25);
   Object.keys(OPEN_BEATS).forEach((k) => (OPEN_BEATS[k] = OPEN_BEATS[k].map(TL)));
   Object.assign(OPEN_BEATS, {
-    puzzle: [0.4352, 0.442, 0.477, 0.483],
-    markets: [0.8125, 0.819, 0.859, 0.865],
-    pfas: [0.866, 0.873, 0.934, 0.942],
+    see: [0.093, 0.101, TL(0.029), TL(0.039)],
+    pfas: [-1, 0, 0.075, 0.093],
+    puzzle: [0.521, 0.527, 0.562, 0.567],
+    markets: [0.889, 0.895, 0.937, 0.943],
   });
   // Scene starts for the progress rail; clicking a tick scrolls there.
   const OPEN_CHAPTERS = [
+    ["You've met Waters", -1],
     ["The globe", 0],
     ["Everyday things", 0.107],
     ["Appearance", 0.321],
@@ -995,9 +997,8 @@
   ]
     .map(([n, at]) => [n, TL(at)])
     .concat([
-      ["Separation", 0.4352],
-      ["Problems that matter", 0.8125],
-      ["You meet Waters", 0.866],
+      ["Separation", 0.521],
+      ["Problems that matter", 0.889],
     ])
     .sort((p, q) => p[1] - q[1]);
   // One continuous particle timeline: each keyframe is a formation held over [a, b].
@@ -1018,10 +1019,11 @@
     { s: "quad", a: 0.882, b: 0.914, zoom: 1.62, sx: 0, sy: -0.075 },
     { s: "core", a: 0.948, b: 2, zoom: 1.15, sx: 0, sy: -0.07 },
   ]
-    .map((k) => ({ ...k, a: TL(k.a), b: TL(k.b) }))
+    .map((k) => ({ ...k, a: k.s === "globe" ? 0.098 : TL(k.a), b: TL(k.b) }))
     .concat([
-      { s: "rest", a: 0.437, b: 0.481, zoom: 1.6, sx: 0, sy: 0 },
-      { s: "rest", a: 0.814, b: 0.94, zoom: 1.6, sx: 0, sy: 0 },
+      { s: "rest", a: -1, b: 0.086, zoom: 1.6, sx: 0, sy: 0 },
+      { s: "rest", a: 0.522, b: 0.566, zoom: 1.6, sx: 0, sy: 0 },
+      { s: "rest", a: 0.89, b: 0.942, zoom: 1.6, sx: 0, sy: 0 },
     ])
     .sort((p, q) => p.a - q.a);
   const KI = Object.fromEntries(KF.map((k, i) => [k.s, i]));

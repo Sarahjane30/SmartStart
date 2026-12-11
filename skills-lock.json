@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "image-to-ui": {
+      "commit": "63e3b0903250dcbefbd13dbcd212afadafc52850",
+      "computedHash": "68d82d6ad06a3b0e93afb9927df621c6194765d250fae25810a9bd7adc6b453b",
+      "skillPath": "skills/image-to-ui/SKILL.md",
+      "source": "uizze/uizze",
+      "sourceType": "github"
+    },
+    "uizze-ui": {
+      "commit": "63e3b0903250dcbefbd13dbcd212afadafc52850",
+      "computedHash": "f06dec4c69d265bd48487594cb5e663d5f5c0ea7bc96d568d82adcf6f6ed2bef",
+      "skillPath": "skills/uizze-ui/SKILL.md",
+      "source": "uizze/uizze",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

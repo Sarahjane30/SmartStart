@@ -2257,17 +2257,13 @@
     ctx.strokeStyle = rgba(C.cyan, (0.45 + 0.5 * hot) * a);
     ctx.lineWidth = 1.6;
     ctx.strokeRect(det0.x, det0.y, det1.x - det0.x, det1.y - det0.y);
-    canvasLabel("Detectors", det1.x + 12, (det0.y + det1.y) / 2, 0.8 * a, { sans: true, size: annot - 1, align: "start", col: C.cyan });
     canvasLabel("Laser", lz.x, labelY, 0.9 * a, { sans: true, size: annot, weight: 600, col: mixC(C.ice, C.violet, 0.5) });
     leader("Cells, in single file", P(FLOW.X0 + 0.75, 0).x, labelY, c0.y, a, annot);
-    canvasLabel("Fluid flow →", c0.x + rr, c0.y - annot * 0.75, 0.5 * a, { size: Math.max(11, annot - 5), align: "start" });
 
     const p0 = P(FLOW.PX0, FLOW.PY0);
     const p1 = P(FLOW.PX1, FLOW.PY0);
     const top = P(FLOW.PX0, FLOW.PY1);
     plotAxes(p0, p1, top, "Marker 2", "Marker 1 →", a, annot);
-    const n = Math.round(25000 * clamp((T - 0.08) / 0.8, 0, 1));
-    canvasLabel(`${n.toLocaleString("en-GB")} cells measured`, p1.x, top.y, 0.8 * a, { size: Math.max(11, annot - 4), align: "end", col: C.cyan });
     const gw = sm((T - 0.55) / 0.2) * a;
     if (gw > 0.01) {
       FLOW_POP.forEach((pop, g) => {
@@ -2389,7 +2385,7 @@
       ctx.beginPath();
       ctx.arc(c.x, c.y, 9 + ring * 18, 0, TAU);
       ctx.stroke();
-      canvasLabel("Positive: microbes detected", c.x - 20, c.y - annot * 1.5, pw, { sans: true, size: annot, weight: 600, align: "end", col: C.ice });
+      canvasLabel("Positive: microbes detected", c.x - 26, c.y - annot * 2.4, pw, { sans: true, size: annot, weight: 600, align: "end", col: C.ice });
       OP.hits.push({ id: "positive", cx: c.x, cy: c.y, r: 28, slot: "tr" });
     }
     const iw = sm((T - 0.72) / 0.14) * a;
@@ -2445,7 +2441,6 @@
     ctx.lineTo(tb0.x, lerp(tb0.y, tb1.y, 0.08 + 0.92 * T));
     ctx.stroke();
     ctx.lineCap = "butt";
-    canvasLabel("Temperature", tb1.x, tb1.y - annot * 0.9, 0.7 * a, { sans: true, size: annot - 2 });
     const sc = Q(0, 0.25);
     OP.hits.push({ id: "specimen", cx: sc.x, cy: sc.y, r: 0.5 * sc.s, rx: 0.55 * sc.s, ry: 0.35 * sc.s, slot: "tr" });
 
@@ -2846,7 +2841,6 @@
       lead("Sample", inl.x, inl.y - rr * 1.3);
       lead("Column", (c0.x + c1.x) / 2, c0.y);
       lead("Detector", (d0.x + d1.x) / 2, d0.y, C.cyan);
-      canvasLabel("Mobile phase flow →", c0.x + rr, c0.y - annot * 0.75, 0.5 * sw, { size: Math.max(11, annot - 5), align: "start" });
       OP.hits.push(
         { id: "sample", cx: inl.x, cy: inl.y - rr * 0.6, r: rr * 1.7, slot: "tr" },
         { id: "column", cx: (c0.x + c1.x) / 2, cy: (c0.y + c1.y) / 2, rx: (c1.x - c0.x) / 2, ry: rr * 1.6, r: rr, slot: "tr" },
@@ -2864,7 +2858,6 @@
       ctx.lineTo(base1.x, base1.y);
       ctx.stroke();
       canvasLabel("Time →", base1.x, base1.y + annot * 1.1, 0.75 * sw, { sans: true, size: annot - 1, align: "end" });
-      canvasLabel("Detector signal", axTop.x + 10, axTop.y, 0.75 * sw, { sans: true, size: annot - 1, align: "start" });
       const head = lerp(SEP.T0, SEP.T1, T);
       const sig = (x) => SEP_PEAK.reduce((s, pk) => s + pk.h * Math.exp(-((x - pk.x) ** 2) / (2 * pk.sig * pk.sig)), 0);
       SEP_PEAK.forEach((pk, g) => {

@@ -5795,22 +5795,29 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
 
 /* Division beats: centred header with a glowing division badge */
 .wm-open-line.is-top:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) {
-  top: 11vh; left: 50%; max-width: 80vw; text-align: center;
+  top: 3.5vh; left: 50%; max-width: 80vw; text-align: center;
   font-size: clamp(1.25rem, 2.1vw, 1.9rem); line-height: 1.18;
   transform: translate3d(-50%, calc(var(--x) * -6vh), 0);
 }
 .wm-open-line.is-top:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) .wm-open-kick.is-div {
-  display: flex; justify-content: center; align-items: center; gap: 1.1rem; margin-bottom: 0.9rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem; margin-bottom: 0.9rem;
+}
+.wm-open-kick.is-div::before { display: none; }
+.wm-div-method {
+  white-space: nowrap; font-style: normal; font-family: var(--wm-mono); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--dv) 75%, #fff); opacity: 0.8;
 }
 .wm-open-line:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) .wm-open-div {
-  position: relative; font-size: clamp(1.3rem, 2vw, 1.85rem); padding: 0.62rem 1.5rem 0.66rem 1.2rem;
+  position: relative; font-size: clamp(1.45rem, 2.3vw, 2.1rem); padding: 0.7rem 1.7rem 0.74rem 1.35rem;
   box-shadow: 0 0 48px color-mix(in srgb, var(--dv) 55%, transparent), 0 0 0 5px color-mix(in srgb, var(--dv) 12%, transparent), inset 0 0 22px color-mix(in srgb, var(--dv) 22%, transparent);
 }
 .wm-open-line:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) .wm-open-div::after {
-  content: ""; position: absolute; left: -22%; right: -22%; top: 50%; height: 1px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--dv) 70%, transparent) 18%, transparent 34%, transparent 66%, color-mix(in srgb, var(--dv) 70%, transparent) 82%, transparent);
-  z-index: -1;
+  content: ""; position: absolute; inset: -9px; border-radius: inherit; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--dv) 45%, transparent);
+  animation: wm-div-halo 2.8s ease-in-out infinite;
 }
+@keyframes wm-div-halo { 0%, 100% { opacity: 0.25; transform: scale(0.98); } 50% { opacity: 0.9; transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .wm-open-div::after { animation: none !important; } }
 .wm-open-line:is([data-beat="analytical"], [data-beat="bio"], [data-beat="dx"], [data-beat="mat"]) em {
   background: none; -webkit-text-fill-color: var(--dv); color: var(--dv);
 }

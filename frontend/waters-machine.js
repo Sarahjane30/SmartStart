@@ -1438,8 +1438,9 @@
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, box.width, box.height);
-      const fan = clamp((s - 0.5) / 0.16, 0, 1);
-      if (fan <= 0 || fan >= 1) return;
+      const fan = clamp((s - 0.58) / 0.12, 0, 1);
+      const show = clamp((s - 0.47) / 0.04, 0, 1);
+      if (show <= 0 || fan >= 1) return;
       const sb = stage.getBoundingClientRect();
       const c3 = window.watersDrink3D?.core();
       const origin = c3 ? [c3[0] + sb.left - box.left, c3[1] + sb.top - box.top] : [box.width * 0.7, box.height * 0.55];
@@ -1454,7 +1455,7 @@
         const a = 1 - ease(clamp((f - 0.7) / 0.3, 0, 1));
         if (a <= 0.01) return;
         const pt = [lerp(start[0], tx, f), lerp(start[1], ty, f) - Math.sin(f * Math.PI) * 40];
-        molecule(pt[0], pt[1], q.rot + t * q.spin, lerp(1.3, 0.8, f), a * clamp(fan * 8, 0, 1));
+        molecule(pt[0], pt[1], q.rot + t * q.spin, lerp(1.3, 0.8, f), a * show);
       });
       ctx.globalAlpha = 1;
     }

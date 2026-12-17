@@ -380,9 +380,13 @@ function render(now) {
   const look = new THREE.Vector3(0, rig.headY - 0.1 * H, 0.06 * H);
   const pos = look.clone().add(new THREE.Vector3(-1.0 * H, 0.05 * H, 0.62 * H));
   const zLook = core.clone();
-  const zPos = core.clone().add(new THREE.Vector3(-0.16 * H, 0.01 * H, 0.08 * H));
+  const zPos = core.clone().add(new THREE.Vector3(-0.42 * H, 0.02 * H, 0.2 * H));
   camera.position.copy(pos.lerp(zPos, zoom));
-  camera.lookAt(look.lerp(zLook, zoom));
+  const aim = look.lerp(zLook, zoom);
+  camera.lookAt(aim);
+  camera.updateMatrixWorld();
+  const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+  camera.lookAt(aim.sub(right.multiplyScalar(0.12 * H * zoom)));
   const fade = 1 - clamp((s - 0.44) / 0.12, 0, 1);
   if (bodyMat.userData.sh) bodyMat.userData.sh.uniforms.uFade.value = fade;
   glass.visible = fade > 0.02;
@@ -392,11 +396,12 @@ function render(now) {
   coreLight.intensity = glowK * 2.5;
   coreGlow.position.copy(core);
   coreGlow.material.opacity = glowK * 0.55 * (0.6 + 0.4 * fade);
-  const molFade = 1 - clamp((s - 0.5) / 0.06, 0, 1);
+  const molFade = 1 - clamp((s - 0.46) / 0.06, 0, 1);
+  mols.halo.material.opacity = 0.14 * (1 - clamp(zoom / 0.4, 0, 1));
   [mols.o, mols.hy, mols.halo, mols.drops].forEach((m) => (m.visible = molFade > 0.01));
   mols.o.material.opacity = molFade;
   mols.hy.material.opacity = molFade;
-  renderer.domElement.style.opacity = String(clamp(1 - (s - 0.5) / 0.08, 0, 1));
+  renderer.domElement.style.opacity = String(clamp(1 - (s - 0.46) / 0.08, 0, 1));
   renderer.render(scene, camera);
 }
 

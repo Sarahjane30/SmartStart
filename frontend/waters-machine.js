@@ -1395,6 +1395,8 @@
     const glass = $(".wm-dk-glass", scene);
     const water = $(".wm-dk-water", scene);
     const arm = $(".wm-dk-arm", scene);
+    const armO = $(".wm-dk-arm-o", scene);
+    const handEl = $(".wm-dk-hand", scene);
     const route = $(".wm-dk-route", scene);
     const cv = $(".wm-dk-mol", scene);
     const ctx = cv.getContext("2d");
@@ -1428,12 +1430,18 @@
       const r = (ang * Math.PI) / 180;
       const at = (lx, ly) => [gx + lx * Math.cos(r) - ly * Math.sin(r), gy + lx * Math.sin(r) + ly * Math.cos(r)];
       const hand = at(50, 62);
-      arm.setAttribute("d", `M318 420Q${lerp(446, 470, raise)} ${lerp(500, 470, raise)} ${hand[0].toFixed(1)} ${hand[1].toFixed(1)}`);
+      const armD = `M322 412L${lerp(400, 452, raise).toFixed(1)} ${lerp(520, 452, raise).toFixed(1)}L${hand[0].toFixed(1)} ${hand[1].toFixed(1)}`;
+      arm.setAttribute("d", armD);
+      armO.setAttribute("d", armD);
+      handEl.setAttribute("cx", hand[0].toFixed(1));
+      handEl.setAttribute("cy", hand[1].toFixed(1));
       route.style.strokeDashoffset = `${routeLen * (1 - clamp((s - 0.07) / 0.3, 0, 1))}`;
       const b = ease(clamp((s - 0.38) / 0.2, 0, 1));
       const z = 1 + 4.2 * b;
       const hold = `${1 - clamp((s - 0.38) / 0.06, 0, 1)}`;
       arm.style.opacity = hold;
+      armO.style.opacity = hold;
+      handEl.style.opacity = hold;
       glass.style.opacity = hold;
       cam.setAttribute("transform", `translate(${(300 - CORE[0]) * b} ${(300 - CORE[1]) * b}) translate(${CORE[0]} ${CORE[1]}) scale(${z}) translate(${-CORE[0]} ${-CORE[1]})`);
       return { at, level, z };
@@ -1506,10 +1514,11 @@
         if (f > 0) {
           const [tx, ty, R] = targets[q.g];
           const ang = t * q.w * 0.8 + q.ph;
-          const ox = tx + Math.cos(ang) * R * q.orb;
-          const oy = ty + Math.sin(ang) * R * q.orb * 0.55;
+          const ox = tx + Math.cos(ang) * R * 0.15 * (1 - f);
+          const oy = ty + Math.sin(ang) * R * 0.15 * (1 - f);
           pt = [lerp(pt[0], ox, f), lerp(pt[1], oy, f) - Math.sin(f * Math.PI) * 40];
-          a = lerp(1, 0.7, f);
+          a = 1 - ease(clamp((f - 0.7) / 0.3, 0, 1));
+          if (a <= 0.01) return;
         }
         molecule(pt[0], pt[1], q.rot + t * q.spin, lerp(1 + (zs - 1) * 0.35, 0.8, f), a);
       });

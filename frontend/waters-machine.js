@@ -1390,73 +1390,21 @@
   const DRINK = (() => {
     const scene = $(".wm-drink");
     if (!scene) return null;
-    const svg = $(".wm-dk-fig", scene);
-    const cam = $(".wm-dk-cam", scene);
-    const glass = $(".wm-dk-glass", scene);
-    const water = $(".wm-dk-water", scene);
-    const arm = $(".wm-dk-arm", scene);
-    const armO = $(".wm-dk-arm-o", scene);
-    const handEl = $(".wm-dk-hand", scene);
-    const route = $(".wm-dk-route", scene);
+    const stage = $(".wm-dk-stage", scene);
     const cv = $(".wm-dk-mol", scene);
     const ctx = cv.getContext("2d");
     const icons = [...scene.querySelectorAll(".wm-dk-row svg")];
-    const routeLen = route.getTotalLength();
-    route.style.strokeDasharray = `${routeLen}`;
-    const MOUTH = [396, 268];
-    const CORE = [348, 470];
     let seedN = 11;
     const rnd = () => ((seedN = (seedN * 16807) % 2147483647) / 2147483647);
     const mols = Array.from({ length: 44 }, (_, i) => ({
-      u: rnd(), g: i % 4, gx: 12 + rnd() * 36, gv: rnd(), rot: rnd() * TAU, spin: (rnd() - 0.5) * 1.6,
-      ph: rnd() * TAU, cx: (rnd() - 0.5) * 2, cy: (rnd() - 0.5) * 2, orb: 0.55 + rnd() * 0.5, w: 0.35 + rnd() * 0.5,
+      u: rnd(), g: i % 4, rot: rnd() * TAU, spin: (rnd() - 0.5) * 1.6, ph: rnd() * TAU, cx: (rnd() - 0.5) * 2, cy: (rnd() - 0.5) * 2, w: 0.35 + rnd() * 0.5,
     }));
     const ease = (x) => x * x * (3 - 2 * x);
     const lerp = (a, b, t) => a + (b - a) * t;
     let S0 = 0;
     let raf = 0;
-    let W = 0;
-    let H = 0;
     let dpr = 1;
-    function pose(s) {
-      const raise = ease(clamp(s / 0.07, 0, 1));
-      const drunk = ease(clamp((s - 0.05) / 0.3, 0, 1));
-      const ang = lerp(-6, -72, drunk);
-      const gx = lerp(440, 398, raise);
-      const gy = lerp(350, 258, raise);
-      const level = lerp(22, 118, drunk);
-      glass.setAttribute("transform", `translate(${gx} ${gy}) rotate(${ang})`);
-      water.setAttribute("transform", `translate(0 ${level}) rotate(${-ang} 30 0)`);
-      const r = (ang * Math.PI) / 180;
-      const at = (lx, ly) => [gx + lx * Math.cos(r) - ly * Math.sin(r), gy + lx * Math.sin(r) + ly * Math.cos(r)];
-      const hand = at(50, 62);
-      const armD = `M322 412L${lerp(400, 452, raise).toFixed(1)} ${lerp(520, 452, raise).toFixed(1)}L${hand[0].toFixed(1)} ${hand[1].toFixed(1)}`;
-      arm.setAttribute("d", armD);
-      armO.setAttribute("d", armD);
-      handEl.setAttribute("cx", hand[0].toFixed(1));
-      handEl.setAttribute("cy", hand[1].toFixed(1));
-      route.style.strokeDashoffset = `${routeLen * (1 - clamp((s - 0.07) / 0.3, 0, 1))}`;
-      const b = ease(clamp((s - 0.38) / 0.2, 0, 1));
-      const z = 1 + 4.2 * b;
-      const hold = `${1 - clamp((s - 0.38) / 0.06, 0, 1)}`;
-      arm.style.opacity = hold;
-      armO.style.opacity = hold;
-      handEl.style.opacity = hold;
-      glass.style.opacity = hold;
-      cam.setAttribute("transform", `translate(${(300 - CORE[0]) * b} ${(300 - CORE[1]) * b}) translate(${CORE[0]} ${CORE[1]}) scale(${z}) translate(${-CORE[0]} ${-CORE[1]})`);
-      return { at, level, z };
-    }
-    function size() {
-      const r = cv.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (Math.round(r.width * dpr) !== cv.width || Math.round(r.height * dpr) !== cv.height) {
-        cv.width = Math.round(r.width * dpr);
-        cv.height = Math.round(r.height * dpr);
-      }
-      W = r.width;
-      H = r.height;
-      return r;
-    }
+    let mounted = false;
     function molecule(x, y, rot, sc, a) {
       ctx.globalAlpha = a;
       const o = 4.4 * sc;
@@ -1477,50 +1425,36 @@
     function draw(now) {
       const s = S0;
       const t = reduce ? 0 : now / 1000;
-      const box = size();
-      const P = pose(s);
+      if (!mounted && window.watersDrink3D) {
+        window.watersDrink3D.mount(stage);
+        mounted = true;
+      }
+      window.watersDrink3D?.set(s, now);
+      const box = cv.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (Math.round(box.width * dpr) !== cv.width || Math.round(box.height * dpr) !== cv.height) {
+        cv.width = Math.round(box.width * dpr);
+        cv.height = Math.round(box.height * dpr);
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      const m = cam.getScreenCTM();
-      const toPx = ([x, y]) => [m.a * x + m.c * y + m.e - box.left, m.b * x + m.d * y + m.f - box.top];
+      ctx.clearRect(0, 0, box.width, box.height);
+      const fan = clamp((s - 0.5) / 0.16, 0, 1);
+      if (fan <= 0 || fan >= 1) return;
+      const sb = stage.getBoundingClientRect();
+      const c3 = window.watersDrink3D?.core();
+      const origin = c3 ? [c3[0] + sb.left - box.left, c3[1] + sb.top - box.top] : [box.width * 0.7, box.height * 0.55];
       const targets = icons.map((ic) => {
         const r = ic.getBoundingClientRect();
-        return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top, r.width * 0.5];
+        return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top];
       });
-      const fan = clamp((s - 0.5) / 0.16, 0, 1);
-      const zs = Math.min(P.z, 2.2);
       mols.forEach((q) => {
-        const sRel = 0.06 + q.u * 0.27;
-        const tr = clamp((s - sRel) / 0.09, 0, 1);
-        const jig = Math.sin(t * 1.7 + q.ph) * 2.2;
-        let pt;
-        let a = 1;
-        if (tr <= 0) {
-          const ly = lerp(P.level + 6, 92, q.gv);
-          if (ly > 92) return;
-          pt = toPx(P.at(q.gx + jig, ly));
-          a = 0.9;
-        } else if (tr < 0.25) {
-          const rim = P.at(4, P.level);
-          const k = tr / 0.25;
-          pt = toPx([lerp(rim[0], MOUTH[0], k), lerp(rim[1], MOUTH[1], k) - Math.sin(k * Math.PI) * 10]);
-        } else if (tr < 1) {
-          const p = route.getPointAtLength(((tr - 0.25) / 0.75) * routeLen);
-          pt = toPx([p.x + jig * 0.6, p.y]);
-        } else {
-          pt = toPx([CORE[0] + q.cx * 46 + Math.cos(t * q.w + q.ph) * 6, CORE[1] + q.cy * 62 + Math.sin(t * q.w + q.ph) * 6]);
-        }
         const f = ease(clamp(fan * 1.5 - q.u * 0.5, 0, 1));
-        if (f > 0) {
-          const [tx, ty, R] = targets[q.g];
-          const ang = t * q.w * 0.8 + q.ph;
-          const ox = tx + Math.cos(ang) * R * 0.15 * (1 - f);
-          const oy = ty + Math.sin(ang) * R * 0.15 * (1 - f);
-          pt = [lerp(pt[0], ox, f), lerp(pt[1], oy, f) - Math.sin(f * Math.PI) * 40];
-          a = 1 - ease(clamp((f - 0.7) / 0.3, 0, 1));
-          if (a <= 0.01) return;
-        }
-        molecule(pt[0], pt[1], q.rot + t * q.spin, lerp(1 + (zs - 1) * 0.35, 0.8, f), a);
+        const start = [origin[0] + q.cx * 70 + Math.cos(t * q.w + q.ph) * 6, origin[1] + q.cy * 90 + Math.sin(t * q.w + q.ph) * 6];
+        const [tx, ty] = targets[q.g];
+        const a = 1 - ease(clamp((f - 0.7) / 0.3, 0, 1));
+        if (a <= 0.01) return;
+        const pt = [lerp(start[0], tx, f), lerp(start[1], ty, f) - Math.sin(f * Math.PI) * 40];
+        molecule(pt[0], pt[1], q.rot + t * q.spin, lerp(1.3, 0.8, f), a * clamp(fan * 8, 0, 1));
       });
       ctx.globalAlpha = 1;
     }
@@ -1541,7 +1475,7 @@
     return (s) => {
       S0 = s;
       scene.classList.toggle("is-live", s > 0.64);
-      if (reduce) draw(0);
+      if (reduce) draw(performance.now());
       else if (!raf) raf = requestAnimationFrame(loop);
     };
   })();

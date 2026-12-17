@@ -5830,22 +5830,8 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
   color: transparent; -webkit-background-clip: text; background-clip: text;
   background-image: linear-gradient(100deg, #8fe6ff 0%, #60d6ff 35%, #6f8dff 75%, #b993ff 100%);
 }
-.wm-dk-fig {
-  position: absolute; right: 0; top: 50%; height: min(122%, 52rem); aspect-ratio: 1; transform: translate3d(0, -46%, 0);
-  overflow: visible; opacity: clamp(0, calc(1 - (var(--s) - 0.46) / 0.1), 1);
-}
-.wm-dk-person { fill: #0f2252; stroke: rgba(170, 205, 255, 0.55); stroke-width: 1.6; }
-.wm-dk-eye { fill: none; stroke: rgba(200, 225, 255, 0.7); stroke-width: 2; stroke-linecap: round; }
-.wm-dk-arm-o { fill: none; stroke: rgba(170, 205, 255, 0.55); stroke-width: 27; stroke-linecap: round; stroke-linejoin: round; }
-.wm-dk-arm { fill: none; stroke: #13295f; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
-.wm-dk-hair { fill: rgba(6, 14, 40, 0.8); }
-.wm-dk-hand { fill: #13295f; stroke: rgba(170, 205, 255, 0.55); stroke-width: 1.6; }
-.wm-dk-ear { fill: none; stroke: rgba(170, 205, 255, 0.5); stroke-width: 1.8; stroke-linecap: round; }
-.wm-dk-brow { fill: none; stroke: rgba(200, 225, 255, 0.55); stroke-width: 2; stroke-linecap: round; }
-.wm-dk-glass-ln { fill: rgba(150, 200, 255, 0.06); stroke: rgba(225, 240, 255, 0.9); stroke-width: 2; stroke-linejoin: round; }
-.wm-dk-water { fill: rgba(96, 214, 255, 0.4); }
-.wm-dk-route { fill: none; stroke: #60d6ff; stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 6px #60d6ff); opacity: 0.8; }
-.wm-dk-core { opacity: clamp(0, calc((var(--s) - 0.16) / 0.22), 1); }
+.wm-dk-stage { position: absolute; top: -7vh; bottom: -5vh; right: calc(-1 * var(--open-right)); left: 30%; pointer-events: none; }
+.wm-dk-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: none; border: 0; border-radius: 0; }
 .wm-dk-mol { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; background: none; border: 0; border-radius: 0; }
 .wm-dk-mid {
   position: absolute; left: 0; right: 0; top: 40%; margin: 0; z-index: 2; text-align: center;

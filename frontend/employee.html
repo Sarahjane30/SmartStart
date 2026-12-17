@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/style.css?v=117" />
+  <link rel="stylesheet" href="/static/style.css?v=118" />
 </head>
 <body class="employee-page">
   <div id="workspace" class="wx">
@@ -375,30 +375,7 @@
           <p class="wm-scene-kick">Closer than you think</p>
           <h2 class="wm-scene-h">Drank a glass of water today?</h2>
         </div>
-        <svg class="wm-dk-fig" viewBox="0 0 600 600" aria-hidden="true">
-          <defs>
-            <linearGradient id="wm-dk-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3a78" stop-opacity="0.55"/><stop offset="1" stop-color="#0a1840" stop-opacity="0.15"/></linearGradient>
-            <radialGradient id="wm-dk-glow"><stop offset="0" stop-color="#60d6ff" stop-opacity="0.55"/><stop offset="1" stop-color="#60d6ff" stop-opacity="0"/></radialGradient>
-            <clipPath id="wm-dk-head-clip"><path d="M206 600C202 500 214 420 250 382C264 368 270 346 268 322C240 302 226 252 238 206C250 152 300 122 345 135C378 146 392 174 390 200L398 222L412 244L398 250L402 262L396 268L400 276L392 284C392 300 378 310 360 310C346 315 338 330 340 350C345 370 380 386 420 405C450 430 456 520 452 600Z"/></clipPath>
-            <clipPath id="wm-dk-glass-clip"><path d="M0 0H60L54 90Q53 96 47 96H13Q7 96 6 90Z"/></clipPath>
-          </defs>
-          <g class="wm-dk-cam">
-            <path class="wm-dk-person" d="M206 600C202 500 214 420 250 382C264 368 270 346 268 322C240 302 226 252 238 206C250 152 300 122 345 135C378 146 392 174 390 200L398 222L412 244L398 250L402 262L396 268L400 276L392 284C392 300 378 310 360 310C346 315 338 330 340 350C345 370 380 386 420 405C450 430 456 520 452 600Z"/>
-            <path class="wm-dk-hair" clip-path="url(#wm-dk-head-clip)" d="M238 214C232 160 270 124 320 124C352 124 378 138 388 166C360 150 320 150 296 164C276 176 262 196 258 222Z"/>
-            <path class="wm-dk-ear" d="M292 212c-14-4-22 8-18 22s16 20 26 14"/>
-            <path class="wm-dk-eye" d="M364 198q8-5 15 0"/>
-            <path class="wm-dk-brow" d="M360 186q10-6 22-1"/>
-            <ellipse class="wm-dk-core" cx="348" cy="470" rx="70" ry="90" fill="url(#wm-dk-glow)"/>
-            <path class="wm-dk-route" d="M396 268C376 276 362 292 356 316S348 360 348 392S348 440 348 470"/>
-            <path class="wm-dk-arm-o" d="M318 420L440 470L460 330"/>
-            <path class="wm-dk-arm" d="M318 420L440 470L460 330"/>
-            <circle class="wm-dk-hand" r="15" cx="460" cy="330"/>
-            <g class="wm-dk-glass">
-              <g clip-path="url(#wm-dk-glass-clip)"><rect class="wm-dk-water" x="-80" y="0" width="220" height="200"/></g>
-              <path class="wm-dk-glass-ln" d="M0 0H60L54 90Q53 96 47 96H13Q7 96 6 90Z"/>
-            </g>
-          </g>
-        </svg>
+        <div class="wm-dk-stage" aria-hidden="true"></div>
         <canvas class="wm-dk-mol" aria-hidden="true"></canvas>
         <p class="wm-dk-mid">You've already met <em>Waters.</em></p>
         <ol class="wm-dk-row">
@@ -473,7 +450,9 @@
   <script src="/static/waters-sim.js?v=2"></script>
   <script src="/static/waters-areas.js?v=3"></script>
   <script src="/static/waters-universe.js?v=11"></script>
-  <script src="/static/waters-machine.js?v=51"></script>
+  <script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js","three/addons/":"/static/vendor/three/addons/"}}</script>
+  <script type="module" src="/static/waters-drink3d.js?v=2"></script>
+  <script src="/static/waters-machine.js?v=52"></script>
   <script src="/static/answer-feedback.js?v=2"></script>
   <script src="/static/employee.js?v=42"></script>
 </body>

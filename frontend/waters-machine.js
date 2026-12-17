@@ -982,10 +982,9 @@
     markets: [0.889, 0.895, 0.937, 0.943],
   });
   // Shift everything after the prologue to make room for the drink → body → four-places story.
-  const SH = (y) => (y < 0 || y > 1 ? y : ((y + 0.22) / 1.22 + 0.11) / 1.11);
+  const SH = (y) => (y < 0 || y > 1 ? y : (y + 0.22) / 1.22);
   Object.keys(OPEN_BEATS).forEach((k) => (OPEN_BEATS[k] = OPEN_BEATS[k].map(SH)));
   OPEN_BEATS.pfas = [-1, 0, 0.232, 0.255];
-  OPEN_BEATS.newborn = [0.252, 0.262, 0.318, 0.328];
   // Scene starts for the progress rail; clicking a tick scrolls there.
   const OPEN_CHAPTERS = [
     ["You've met Waters", -1],
@@ -1008,7 +1007,7 @@
       ["Problems that matter", 0.889],
     ])
     .map(([n, at]) => [n, SH(at)])
-    .concat([["Four places", 0.17], ["The first test", 0.252]])
+    .concat([["Four places", 0.17]])
     .sort((p, q) => p[1] - q[1]);
   // One continuous particle timeline: each keyframe is a formation held over [a, b].
   // Camera: `zoom`, horizontal offset `sx` (fraction of width) and vertical `sy` (fraction of height).
@@ -1383,10 +1382,7 @@
     walk(el);
     el.style.setProperty("--n", i);
   }
-  opEls.lines.forEach((el) => {
-    const t = el.classList.contains("wm-open-scene") ? el.querySelector(".wm-scene-h") : el;
-    if (t) splitWords(t);
-  });
+  opEls.lines.forEach((el) => splitWords(el.classList.contains("wm-open-scene") ? el.querySelector(".wm-scene-h") : el));
 
   // Jigsaw interlude: one pile that sorts itself into four colour groups as the visitor scrolls.
   // The 00 prologue: a person drinks, the H2O follows the water into the body, the camera follows

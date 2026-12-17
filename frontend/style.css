@@ -5929,6 +5929,9 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
 .wm-bn-baby .ln { fill: none; stroke: url(#wm-bn-line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .wm-bn-baby .ln.thin { stroke-width: 2; opacity: 0.8; }
 .wm-bn-baby .cord { fill: none; stroke: #9ff0d8; stroke-width: 5; stroke-linecap: round; opacity: 0.85; stroke-dasharray: 2 7; }
+.wm-bn-baby .cap { fill: rgba(185, 147, 255, 0.35); stroke: #b993ff; stroke-width: 2.4; }
+.wm-bn-baby .blush { fill: rgba(255, 140, 160, 0.35); }
+.wm-bn-baby .toe circle { fill: rgba(191, 241, 255, 0.5); }
 .wm-bn-baby .clamp { fill: rgba(111, 232, 196, 0.35); stroke: #6fe8c4; stroke-width: 1.6; }
 .wm-bn-baby { transform-origin: 210px 200px; animation: wm-bn-breathe 4s ease-in-out infinite; }
 @keyframes wm-bn-breathe { 50% { transform: scale(1.012); } }

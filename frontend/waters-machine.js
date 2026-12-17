@@ -1210,15 +1210,13 @@
     return { t, x: lerp(SEP.T0, SEP.T1, t), sig, h: 0.075 / sig };
   });
   const SEP_JIT = OPEN_DOTS.map(() => [gauss(), seeded() - 0.5]);
-  // A sample vial: glass walls to T, liquid filled to L, round bottom at B.
-  const VIAL = { W: 0.36, B: -0.72, L: 0.34, T: 0.82 };
+  // A conical (Erlenmeyer) flask: flat base at B, body tapering to the shoulder S, neck up to T, liquid to L.
+  const VIAL = { WB: 0.8, WN: 0.17, B: -0.98, S: 0.5, L: 0.18, T: 1.06 };
+  const flaskHalf = (y) => (y >= VIAL.S ? VIAL.WN : VIAL.WB - ((VIAL.WB - VIAL.WN) * (y - VIAL.B)) / (VIAL.S - VIAL.B));
   const VIAL_POS = OPEN_DOTS.map(() => {
-    for (;;) {
-      const x = (seeded() * 2 - 1) * VIAL.W * 0.86;
-      const y = lerp(VIAL.B + 0.03, VIAL.L - 0.04, seeded());
-      const floor = VIAL.B + VIAL.W - Math.sqrt(Math.max(0, VIAL.W * VIAL.W * 0.74 - x * x));
-      if (y > floor) return [x, y, (seeded() - 0.5) * 0.2];
-    }
+    const y = lerp(VIAL.B + 0.05, VIAL.L - 0.05, seeded());
+    const x = (seeded() * 2 - 1) * flaskHalf(y) * 0.84;
+    return [x, y, (seeded() - 0.5) * 0.2];
   });
 
   // Biosciences, flow cytometry: cells pass a laser in single file and each measurement lands on a dot plot.
@@ -2123,62 +2121,79 @@
   function drawVial(a) {
     if (a <= 0.01) return;
     const P = (x, y) => project([x, y, 0]);
-    const { W, B, L, T } = VIAL;
-    const tl = P(-W, T);
-    const tr = P(W, T);
-    const bl = P(-W, B + W);
-    const bot = P(0, B + W);
-    const rad = bot.x - bl.x;
+    const { WB, WN, B, S, L, T } = VIAL;
+    const lip = P(-WN, T), lipR = P(WN, T), shL = P(-WN, S), shR = P(WN, S);
+    const bl = P(-WB, B), br = P(WB, B);
+    const k = (br.x - bl.x) * 0.06;
     const glass = () => {
       ctx.beginPath();
-      ctx.moveTo(tl.x, tl.y);
-      ctx.lineTo(bl.x, bl.y);
-      ctx.arc(bot.x, bot.y, rad, Math.PI, 0, true);
-      ctx.lineTo(tr.x, tr.y);
+      ctx.moveTo(lip.x, lip.y);
+      ctx.lineTo(shL.x, shL.y);
+      ctx.lineTo(bl.x + k * 0.4, bl.y - k);
+      ctx.quadraticCurveTo(bl.x, bl.y, bl.x + k, bl.y);
+      ctx.lineTo(br.x - k, br.y);
+      ctx.quadraticCurveTo(br.x, br.y, br.x - k * 0.4, br.y - k);
+      ctx.lineTo(shR.x, shR.y);
+      ctx.lineTo(lipR.x, lipR.y);
     };
     ctx.globalCompositeOperation = "source-over";
+    const halo = ctx.createRadialGradient((bl.x + br.x) / 2, bl.y - k * 3, 0, (bl.x + br.x) / 2, bl.y - k * 3, (br.x - bl.x) * 0.9);
+    halo.addColorStop(0, rgba(C.blue, 0.16 * a));
+    halo.addColorStop(1, rgba(C.blue, 0));
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc((bl.x + br.x) / 2, bl.y - k * 3, (br.x - bl.x) * 0.9, 0, TAU);
+    ctx.fill();
     glass();
     ctx.closePath();
-    const fill = ctx.createLinearGradient(tl.x, 0, tr.x, 0);
-    fill.addColorStop(0, rgba(C.ice, 0.1 * a));
-    fill.addColorStop(0.3, rgba(C.blue, 0.04 * a));
-    fill.addColorStop(0.85, rgba(C.ice, 0.12 * a));
+    const fill = ctx.createLinearGradient(bl.x, 0, br.x, 0);
+    fill.addColorStop(0, rgba(C.ice, 0.12 * a));
+    fill.addColorStop(0.35, rgba(C.blue, 0.04 * a));
+    fill.addColorStop(0.85, rgba(C.ice, 0.14 * a));
     ctx.fillStyle = fill;
     ctx.fill();
     ctx.globalCompositeOperation = "lighter";
-    const lq = P(-W, L);
-    const lr = P(W, L);
+    const hl = flaskHalf(L);
+    const lq = P(-hl, L), lr = P(hl, L);
     ctx.save();
     glass();
     ctx.closePath();
     ctx.clip();
-    const liq = ctx.createLinearGradient(0, lq.y, 0, bot.y + rad);
-    liq.addColorStop(0, rgba(C.blue, 0.2 * a));
-    liq.addColorStop(1, rgba(C.violet, 0.12 * a));
+    const liq = ctx.createLinearGradient(0, lq.y, 0, bl.y);
+    liq.addColorStop(0, rgba(C.blue, 0.22 * a));
+    liq.addColorStop(1, rgba(C.violet, 0.16 * a));
     ctx.fillStyle = liq;
-    ctx.fillRect(tl.x - 4, lq.y, tr.x - tl.x + 8, bot.y + rad - lq.y + 4);
+    ctx.fillRect(bl.x - 4, lq.y, br.x - bl.x + 8, bl.y - lq.y + 4);
     ctx.restore();
-    ctx.strokeStyle = rgba(C.cyan, 0.6 * a);
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = rgba(C.cyan, 0.65 * a);
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(lq.x, lq.y);
-    ctx.quadraticCurveTo((lq.x + lr.x) / 2, lq.y + 7, lr.x, lr.y);
+    ctx.ellipse((lq.x + lr.x) / 2, lq.y, (lr.x - lq.x) / 2, 7, 0, 0, TAU);
     ctx.stroke();
-    ctx.strokeStyle = rgba(C.ice, 0.55 * a);
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = rgba(C.ice, 0.6 * a);
+    ctx.lineWidth = 2.2;
     glass();
     ctx.stroke();
     ctx.beginPath();
-    ctx.ellipse((tl.x + tr.x) / 2, tl.y, (tr.x - tl.x) / 2 + 5, 6, 0, 0, TAU);
+    ctx.ellipse((lip.x + lipR.x) / 2, lip.y, (lipR.x - lip.x) / 2 + 6, 5, 0, 0, TAU);
     ctx.stroke();
+    ctx.strokeStyle = rgba(C.ice, 0.35 * a);
+    ctx.lineWidth = 1;
+    for (let i = 1; i <= 3; i += 1) {
+      const y = B + ((L - B) * i) / 4;
+      const p = P(-flaskHalf(y) * 0.55, y);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x + (br.x - bl.x) * 0.1, p.y);
+      ctx.stroke();
+    }
     ctx.strokeStyle = rgba(C.ice, 0.22 * a);
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(tl.x + rad * 0.3, tl.y + 20);
-    ctx.lineTo(bl.x + rad * 0.3, bl.y);
+    const h0 = P(-WN * 0.5, S + 0.3), h1 = P(-WB * 0.62, B + 0.18);
+    ctx.moveTo(h0.x, h0.y);
+    ctx.lineTo(h1.x, h1.y);
     ctx.stroke();
-    const mid = P(0, (B + T) / 2);
-    if (a > 0.5) OP.hits.push({ id: "vial", cx: mid.x, cy: mid.y, rx: rad * 1.25, ry: (bot.y + rad - tl.y) / 2 + 6, r: rad });
   }
 
   const sceneT = (k) => (OP.st.A === k || OP.st.B === k ? localT(k) : 0);
@@ -2763,8 +2778,6 @@
     const xw = weightOf(KI.mixture) ** 4;
     if (xw > 0.01) {
       drawVial(xw);
-      const b = project([0, VIAL.B - 0.16, 0]);
-      canvasLabel(coarse ? "Drag to stir" : "Drag to stir · hover to inspect", b.x, b.y, 0.6 * xw, { size: Math.max(11, annot - 5) });
     }
 
     const sw = weightOf(KI.separation) ** 2.5;

@@ -201,6 +201,10 @@
     });
   }
 
+  S.bub = Array.from({ length: 110 }, () => ({
+    x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, v: 0.004 + Math.random() * 0.012, tw: Math.random() * TAU,
+  }));
+
   /* ---------- 3D ---------- */
 
   function project(p) {
@@ -429,6 +433,16 @@
       const depth = clamp((p.z + 5) / 9, 0, 1);
       const tw = 0.6 + 0.4 * Math.sin(S.t * 1.3 + d.tw);
       dot(p.x, p.y, d.r * (0.5 + depth), C.ice, (0.08 + depth * 0.22) * tw);
+    }
+    if (S.opening) {
+      const dt = Math.min(0.05, S.t - (S.bubT ?? S.t));
+      S.bubT = S.t;
+      for (const b of S.bub) {
+        if (!reduce) b.y -= b.v * dt;
+        if (b.y < -0.02) { b.y = 1.02; b.x = Math.random(); }
+        const tw = 0.55 + 0.45 * Math.sin(S.t * 0.9 + b.tw);
+        dot(b.x * S.w + Math.sin(S.t * 0.3 + b.tw) * 6, b.y * S.h, b.r, C.ice, 0.22 * tw);
+      }
     }
   }
 
@@ -3118,7 +3132,7 @@
     S.shift = lerp(S.shift, ct.shift, kc);
     S.shiftY = lerp(S.shiftY, ct.shiftY, kc);
     // Diagrams read best square-on, so the opening's parallax tilt relaxes while the separation is on screen.
-    const flat = S.opening ? 1 - 0.85 * Math.min(1, weightOf(KI.separation) + weightOf(KI.bio) + weightOf(KI.dx) + weightOf(KI.mat)) : 1;
+    const flat = S.opening ? Math.max(0, 1 - 0.85 * Math.min(1, weightOf(KI.separation) + weightOf(KI.bio) + weightOf(KI.dx) + weightOf(KI.mat)) - weightOf(KI.mixture)) : 1;
     const idleYaw = S.active ? 0 : Math.sin(S.t * 0.11) * (S.opening ? 0.12 : 0.3);
     S.yaw = lerp(S.yaw, (idleYaw + S.smx * (S.active ? 0.14 : S.opening ? 0.22 : 0.38)) * flat, kc);
     S.pitch = lerp(S.pitch, (0.16 + S.smy * (S.active ? 0.06 : S.opening ? 0.1 : 0.16)) * flat, kc);

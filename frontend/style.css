@@ -5902,7 +5902,9 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
 
 /* Explorer 01 and 02: big, concise panels that read on a lobby screen */
 .wm-panel:is([data-part="science"], [data-part="impact"]) { width: min(640px, 52vw); top: 4.4rem; bottom: 3.2rem; }
-.wm-panel:is([data-part="science"], [data-part="impact"]) .wm-panel-body { padding: 1.2rem 1.8rem 0.8rem; }
+.wm-panel:is([data-part="science"], [data-part="impact"]) .wm-panel-body { padding: 1.2rem 1.8rem 0.8rem; display: flex; flex-direction: column; justify-content: space-evenly; }
+.wm-panel:is([data-part="science"], [data-part="impact"]) .wm-panel-body > * { flex: none; }
+.wm-big-steps .wm-big-step, .wm-big-cards li { min-height: 100%; }
 .wm-panel h2.wm-big {
   margin: 0.4rem 0 0.8rem; text-transform: none; font-family: var(--wm-display); font-weight: 650; letter-spacing: -0.045em; line-height: 0.98;
   font-size: clamp(2.4rem, min(4.4vw, 7.4vh), 4.6rem);
@@ -5949,14 +5951,13 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
 }
 @media (max-height: 680px) {
   .wm-panel:is([data-part="science"], [data-part="impact"]) { top: 3.8rem; bottom: 2.3rem; width: min(720px, 60vw); }
-  .wm-big-divs span { display: none; }
   .wm-panel:is([data-part="science"], [data-part="impact"]) .wm-panel-body { padding: 0.9rem 1.6rem 0.5rem; }
-  .wm-panel h2.wm-big { font-size: 2.3rem; margin: 0.25rem 0 0.5rem; }
-  .wm-big-lead { font-size: 0.95rem; line-height: 1.38; margin-bottom: 0.7rem; }
+  .wm-panel h2.wm-big { font-size: 2.7rem; margin: 0.25rem 0 0.5rem; }
+  .wm-big-lead { font-size: 1.02rem; line-height: 1.38; margin-bottom: 0.7rem; }
   .wm-big-step, .wm-big-cards li { padding: 0.6rem 0.8rem 0.7rem; gap: 0.2rem; }
-  .wm-big-step strong, .wm-big-cards strong { font-size: 1.2rem; }
-  .wm-big-step span, .wm-big-cards span { font-size: 0.82rem; line-height: 1.3; }
+  .wm-big-step strong, .wm-big-cards strong { font-size: 1.35rem; }
+  .wm-big-step span, .wm-big-cards span { font-size: 0.9rem; line-height: 1.3; }
   .wm-big-steps, .wm-big-cards { gap: 0.55rem; }
   .wm-panel:is([data-part="science"], [data-part="impact"]) h3 { margin: 0.7rem 0 0.45rem; }
-  .wm-big-close { font-size: 1.35rem; margin-top: 0.7rem; }
+  .wm-big-close { font-size: 1.55rem; margin-top: 0.7rem; }
 }

@@ -54,6 +54,22 @@ SCIENCE = {
         "infection or a material — and trust the answer."
     ),
     "together": TOGETHER,
+    "headline": ["What's", "inside?"],
+    "intro": (
+        "Every medicine, meal and diagnosis starts with one question: what is this made of? "
+        "Waters builds the instruments and software that answer it, precisely and reliably."
+    ),
+    "steps": [
+        {"name": "Separate", "line": "A sample is a mixture. Liquid chromatography pulls it apart, one compound at a time.", "ride": "lc"},
+        {"name": "Identify", "line": "Mass spectrometry weighs each molecule, so we know exactly what's there and how much.", "ride": "ms"},
+        {"name": "Decide", "line": "Informatics turns the signals into results a lab can trust and act on."},
+    ],
+    "division_lines": [
+        {"name": "Analytical Sciences", "line": "What's in a sample."},
+        {"name": "Biosciences", "line": "How cells behave."},
+        {"name": "Advanced Diagnostics", "line": "What's making someone ill."},
+        {"name": "Materials Sciences", "line": "How materials perform."},
+    ],
     "explore": [
         {
             "name": "Liquid chromatography",
@@ -99,6 +115,18 @@ IMPACT = {
         )
     ],
     "more": list(IMPACT_MORE),
+    "headline": ["From lab", "to life."],
+    "intro": (
+        "You'll rarely see Waters by name, but its science sits behind decisions that reach "
+        "millions of people every day."
+    ),
+    "cards": [
+        {"name": "Medicines", "line": "Every batch checked for purity and the right dose before it reaches a pharmacy."},
+        {"name": "Food & water", "line": "Screened for pesticides, PFAS and contaminants you could never see or taste."},
+        {"name": "Diagnostics", "line": "Diseases detected earlier, from newborn screening to identifying infections."},
+        {"name": "Antibiotic resistance", "line": "Finding which antibiotic will still work, so patients get the right one first time."},
+    ],
+    "closing": ["It's not just measurement.", "It's better decisions."],
 }
 
 TECHNOLOGY = {

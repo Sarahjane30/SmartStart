@@ -3353,27 +3353,6 @@
   const divChips = (names) =>
     `<span class="wm-div-chips">${names.map((n) => `<span style="--c:${divColor(n)}">${esc(n)}</span>`).join("")}</span>`;
 
-  function divisionHTML(d) {
-    return `<p class="wm-div-her">${esc(d.heritage)}</p>
-      <p class="wm-div-q">${esc(d.question)}</p>
-      <p class="wm-div-simple">${esc(d.simple)}</p>
-      <h4>How it works</h4>
-      <p class="wm-div-how">${esc(d.how)}</p>
-      <h4>Key technologies</h4>
-      <ul class="wm-div-tech">${d.tech
-        .map(
-          (t) => `<li><strong>${esc(t.name)}</strong><span>${esc(t.what)}</span>${
-            t.status === "pending"
-              ? `<small class="wm-pending">Pending validation${t.source ? ` · <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a>` : ""}</small>`
-              : ""
-          }</li>`
-        )
-        .join("")}</ul>
-      <h4>Where it's used</h4>
-      <div class="wm-div-used">${d.used.map((u) => `<span>${esc(u)}</span>`).join("")}</div>
-      <p class="wm-plain"><span>For example</span>${esc(d.example)}</p>`;
-  }
-
   function uniTextHTML(u) {
     return `<button type="button" class="wm-uni-return">← Back to the interactive universe</button>
       <p class="wm-uni-tlegend">${esc(u.legend.simulation)}. ${esc(u.legend.labels)}. ${esc(u.legend.products)}.</p>
@@ -3391,45 +3370,28 @@
 
   const PANELS = {
     science(c) {
-      const divs = S.data.company.divisions;
-      return `${kicker(c)}<h2>${esc(c.title)}</h2>
-        <p class="wm-lead">${esc(c.lead)}</p>
-        <p class="wm-plain"><span>In plain words</span>${esc(c.simple)}</p>
-        <h3>Explore</h3>
-        <div class="wm-explore">${c.explore
+      return `${kicker(c)}<h2 class="wm-big"><span>${esc(c.headline[0])}</span> <em>${esc(c.headline[1])}</em></h2>
+        <p class="wm-big-lead">${esc(c.intro)}</p>
+        <ol class="wm-big-steps">${c.steps
           .map(
-            (x, i) => `<div class="wm-x-wrap"><button type="button" class="wm-x" data-x="${i}">
-              <strong>${esc(x.name)}</strong><span>${esc(x.simple)}</span><em aria-hidden="true">${x.goto ? "→" : "+"}</em></button>
-              ${x.deeper ? `<div class="wm-deeper" hidden><span>The technical version</span>${esc(x.deeper)}</div>` : ""}</div>`
+            (x, i) => `<li style="--i:${i}"><button type="button" class="wm-big-step"${x.ride ? ` data-ride="${x.ride}"` : ""}>
+              <b>${String(i + 1).padStart(2, "0")}</b><strong>${esc(x.name)}</strong><span>${esc(x.line)}</span></button></li>`
           )
-          .join("")}</div>
-        <h3>Four divisions <small>since Feb 2026</small></h3>
-        <div class="wm-div-tabs" role="tablist" aria-label="Waters divisions">${divs
-          .map(
-            (d, i) => `<button type="button" role="tab" class="wm-div-tab${i === S.division ? " is-on" : ""}" data-div="${i}"
-              aria-selected="${i === S.division}" style="--c:${rgba(C[DIV_COLORS[i]], 1)}"><i></i><strong>${esc(d.name)}</strong><span>${esc(d.what)}</span></button>`
-          )
-          .join("")}</div>
-        <article class="wm-div" role="tabpanel" style="--c:${rgba(C[DIV_COLORS[S.division]], 1)}">${divisionHTML(divs[S.division])}</article>
-        <p class="wm-plain"><span>How they fit together</span>${esc(c.together)}</p>`;
+          .join("")}</ol>
+        <h3>Four divisions, one mission</h3>
+        <ul class="wm-big-divs">${c.division_lines
+          .map((d, i) => `<li style="--c:${rgba(C[DIV_COLORS[i]], 1)}"><strong>${esc(d.name)}</strong><span>${esc(d.line)}</span></li>`)
+          .join("")}</ul>`;
     },
     impact(c) {
-      return `${kicker(c)}<h2>${esc(c.title)}</h2>
-        <p class="wm-lead">${esc(c.lead)}</p>
-        <ul class="wm-areas">${c.areas
+      return `${kicker(c)}<h2 class="wm-big"><span>${esc(c.headline[0])}</span> <em>${esc(c.headline[1])}</em></h2>
+        <p class="wm-big-lead">${esc(c.intro)}</p>
+        <ul class="wm-big-cards">${c.cards
           .map(
-            (a, i) => `<li data-area="${i}" tabindex="0"><i style="--c:${rgba(AREA_COLORS[i], 1)}"></i>
-              <div><strong>${esc(a.name)}</strong><span>${esc(a.what)}</span>${a.divisions ? divChips(a.divisions) : ""}</div></li>`
+            (a, i) => `<li data-area="${i}" tabindex="0" style="--c:${rgba(AREA_COLORS[i], 1)}"><i></i><strong>${esc(a.name)}</strong><span>${esc(a.line)}</span></li>`
           )
           .join("")}</ul>
-        ${
-          c.more
-            ? `<h3>And beyond</h3><ul class="wm-areas is-more">${c.more
-                .map((a) => `<li><div><strong>${esc(a.name)}</strong><span>${esc(a.what)}</span>${divChips(a.divisions)}</div></li>`)
-                .join("")}</ul>`
-            : ""
-        }
-        <p class="wm-plain"><span>The point</span>Not just measuring things — helping scientists make better decisions.</p>`;
+        <p class="wm-big-close">${esc(c.closing[0])} <em>${esc(c.closing[1])}</em></p>`;
     },
     technology(c) {
       const u = S.uni && c.universe;
@@ -3539,44 +3501,7 @@
       b.addEventListener("click", () => goStep(ORDER.indexOf(S.active) + Number(b.dataset.nav)))
     );
     if (id === "science") {
-      const c = comp("science");
-      P.querySelectorAll(".wm-x").forEach((b) =>
-        b.addEventListener("click", () => {
-          const x = c.explore[Number(b.dataset.x)];
-          if (x.goto === "technology") {
-            enterRide(/mass/i.test(x.name) ? "ms" : "lc");
-            return;
-          }
-          if (x.goto) {
-            goStep(ORDER.indexOf(x.goto));
-            return;
-          }
-          const d = b.parentElement.querySelector(".wm-deeper");
-          if (d) {
-            d.hidden = !d.hidden;
-            b.classList.toggle("is-open", !d.hidden);
-          }
-        })
-      );
-    }
-    if (id === "science") {
-      P.querySelectorAll("[data-div]").forEach((b) =>
-        b.addEventListener("click", () => {
-          S.division = Number(b.dataset.div);
-          const divs = S.data.company.divisions;
-          P.querySelectorAll("[data-div]").forEach((t) => {
-            const on = t === b;
-            t.classList.toggle("is-on", on);
-            t.setAttribute("aria-selected", String(on));
-          });
-          const art = P.querySelector(".wm-div");
-          art.style.setProperty("--c", rgba(C[DIV_COLORS[S.division]], 1));
-          art.innerHTML = divisionHTML(divs[S.division]);
-          art.classList.remove("is-swap");
-          void art.offsetWidth;
-          art.classList.add("is-swap");
-        })
-      );
+      P.querySelectorAll(".wm-big-step[data-ride]").forEach((b) => b.addEventListener("click", () => enterRide(b.dataset.ride)));
     }
     if (id === "impact") {
       P.querySelectorAll("[data-area]").forEach((li) => {

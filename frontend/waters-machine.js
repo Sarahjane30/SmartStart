@@ -1214,9 +1214,11 @@
   const VIAL = { WB: 0.8, WN: 0.17, B: -0.98, S: 0.5, L: 0.18, T: 1.06 };
   const flaskHalf = (y) => (y >= VIAL.S ? VIAL.WN : VIAL.WB - ((VIAL.WB - VIAL.WN) * (y - VIAL.B)) / (VIAL.S - VIAL.B));
   const VIAL_POS = OPEN_DOTS.map(() => {
-    const y = lerp(VIAL.B + 0.05, VIAL.L - 0.05, seeded());
-    const x = (seeded() * 2 - 1) * flaskHalf(y) * 0.84;
-    return [x, y, (seeded() - 0.5) * 0.2];
+    for (;;) {
+      const y = lerp(VIAL.B + 0.05, VIAL.L - 0.05, seeded());
+      if (seeded() * VIAL.WB > flaskHalf(y)) continue;
+      return [(seeded() * 2 - 1) * flaskHalf(y) * 0.78, y, (seeded() - 0.5) * 0.2];
+    }
   });
 
   // Biosciences, flow cytometry: cells pass a laser in single file and each measurement lands on a dot plot.
@@ -1657,10 +1659,11 @@
     }
     if (s === "mixture") {
       const v = VIAL_POS[i];
-      const ang = seed * TAU + OP.stir * (0.6 + seed * 0.8) + t * 0.12;
-      const jig = [Math.sin(t * 0.9 + seed * 60) * 0.012, Math.cos(t * 0.7 + seed * 80) * 0.012];
+      const ph = seed * TAU + OP.stir * (0.6 + seed * 0.8) + t * 0.35;
+      const y = clamp(v[1] + Math.cos(ph * 0.8 + seed * 40) * 0.03, VIAL.B + 0.05, VIAL.L - 0.04);
+      const lim = flaskHalf(y) * 0.8;
       return {
-        w: [v[0] * Math.cos(ang) + jig[0], v[1] + jig[1], v[0] * Math.sin(ang) * 0.5 + v[2]],
+        w: [clamp(v[0] + Math.sin(ph) * 0.05, -lim, lim), y, v[2]],
         col: C[COMP[g]],
         size: 0.012,
         a: 1,
@@ -2176,23 +2179,6 @@
     ctx.stroke();
     ctx.beginPath();
     ctx.ellipse((lip.x + lipR.x) / 2, lip.y, (lipR.x - lip.x) / 2 + 6, 5, 0, 0, TAU);
-    ctx.stroke();
-    ctx.strokeStyle = rgba(C.ice, 0.35 * a);
-    ctx.lineWidth = 1;
-    for (let i = 1; i <= 3; i += 1) {
-      const y = B + ((L - B) * i) / 4;
-      const p = P(-flaskHalf(y) * 0.55, y);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(p.x + (br.x - bl.x) * 0.1, p.y);
-      ctx.stroke();
-    }
-    ctx.strokeStyle = rgba(C.ice, 0.22 * a);
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    const h0 = P(-WN * 0.5, S + 0.3), h1 = P(-WB * 0.62, B + 0.18);
-    ctx.moveTo(h0.x, h0.y);
-    ctx.lineTo(h1.x, h1.y);
     ctx.stroke();
   }
 

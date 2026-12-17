@@ -66,6 +66,14 @@ uvicorn backend.main:app --reload --port 8000
 
 Employees cannot open the Command Center. Each joiner has their own mentor; **Manager** is an employer queue filter, not one shared people-manager.
 
+### Absolute beginners (no Git / no VS Code)
+
+Core SmartStart only (from `cursor/waters-intro-scroll-76dd`) — **no** iCIMS / Jira / ServiceNow companion apps to run:
+
+- ZIP: [`docs/SmartStart.zip`](docs/SmartStart.zip)
+- Guide: [`docs/SmartStart_Beginner_Run_Guide.docx`](docs/SmartStart_Beginner_Run_Guide.docx)
+
+Extract `SmartStart.zip` → install Python if needed → follow the Word doc → open http://127.0.0.1:8000/
 
 ## Layer 4 API
 

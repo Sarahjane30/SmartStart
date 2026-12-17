@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/style.css?v=124" />
+  <link rel="stylesheet" href="/static/style.css?v=125" />
 </head>
 <body class="employee-page">
   <div id="workspace" class="wx">
@@ -394,6 +394,44 @@
             <b>Food</b><span>Screened for pesticides and residues you could never see or taste.</span></button></li>
         </ol>
       </section>
+      <section class="wm-open-scene wm-born" data-beat="newborn" aria-label="The first thing a newborn is given is a test. That someone is Waters.">
+        <div class="wm-bn-copy">
+          <p class="wm-scene-kick">Before anything else</p>
+          <p class="wm-bn-l" style="--i:0">The first thing a newborn is given is <em>a test.</em></p>
+          <p class="wm-bn-l is-sub" style="--i:1">A few drops of blood, a few hours old.</p>
+          <p class="wm-bn-l is-sub" style="--i:2">Before they know your name, someone is already looking out for them.</p>
+        </div>
+        <svg class="wm-bn-art" viewBox="0 0 420 340" aria-hidden="true">
+          <defs>
+            <radialGradient id="wm-bn-skin" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#9fdcff" stop-opacity="0.45"/><stop offset="1" stop-color="#3b5bd6" stop-opacity="0.12"/></radialGradient>
+            <linearGradient id="wm-bn-line" x1="0" x2="1"><stop offset="0" stop-color="#bff1ff"/><stop offset="1" stop-color="#9d8cff"/></linearGradient>
+            <filter id="wm-bn-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse class="wm-bn-aura" cx="210" cy="190" rx="190" ry="130"/>
+          <path class="wm-bn-blanket" d="M40 280 C110 250 300 250 390 282 C350 310 90 312 40 280z"/>
+          <g class="wm-bn-baby" filter="url(#wm-bn-glow)">
+            <path class="fill" d="M168 128 C222 98 304 110 320 170 C334 228 290 268 228 266 C196 265 170 250 156 214z"/>
+            <circle class="fill" cx="126" cy="156" r="54"/>
+            <path class="ln" d="M168 128 C222 98 304 110 320 170 C334 228 290 268 228 266 C196 265 170 250 156 214"/>
+            <circle class="ln" cx="126" cy="156" r="54"/>
+            <path class="ln" d="M98 160 q11 7 22 0"/>
+            <path class="ln thin" d="M150 140 q11 5 6 18"/>
+            <path class="ln thin" d="M112 186 q8 4 15 0"/>
+            <path class="ln" d="M196 176 C186 200 168 206 156 196"/>
+            <circle class="ln" cx="150" cy="192" r="10"/>
+            <path class="ln" d="M300 206 C322 236 300 266 262 266"/>
+            <path class="ln" d="M266 266 c-12 9 -34 9 -38 -1"/>
+            <path class="cord" d="M238 236 C246 268 206 278 214 298 C222 316 254 304 270 306"/>
+            <rect class="clamp" x="268" y="299" width="16" height="13" rx="3"/>
+          </g>
+          <path class="wm-bn-drop" d="M232 270 c-5 8 -8 12 -8 16 a8 8 0 0 0 16 0 c0 -4 -3 -8 -8 -16z"/>
+          <g class="wm-bn-card">
+            <rect x="320" y="226" width="78" height="46" rx="5"/>
+            <circle cx="340" cy="249" r="8"/><circle class="hit" cx="360" cy="249" r="8"/><circle cx="380" cy="249" r="8"/>
+          </g>
+        </svg>
+        <p class="wm-bn-mid">That someone is <em>Waters.</em></p>
+      </section>
       <p class="wm-open-line is-reveal" data-beat="waters"><span class="ln">And this is where</span><span class="ln"><strong>Waters</strong> comes in.</span></p>
       <div class="wm-open-note" role="status" aria-live="polite"><b></b><span></span></div>
       <div class="wm-open-cue" aria-hidden="true"><span class="is-desk">Scroll to look closer</span><span class="is-touch">Swipe to look closer</span><i></i></div>
@@ -453,7 +491,7 @@
   <script src="/static/waters-universe.js?v=11"></script>
   <script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js","three/addons/":"/static/vendor/three/addons/"}}</script>
   <script type="module" src="/static/waters-drink3d.js?v=3"></script>
-  <script src="/static/waters-machine.js?v=58"></script>
+  <script src="/static/waters-machine.js?v=59"></script>
   <script src="/static/answer-feedback.js?v=2"></script>
   <script src="/static/employee.js?v=42"></script>
 </body>

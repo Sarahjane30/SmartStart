@@ -967,7 +967,8 @@
     bio: [0.632, 0.642, 0.69, 0.7],
     dx: [0.712, 0.722, 0.77, 0.78],
     mat: [0.792, 0.802, 0.85, 0.86],
-    together: [0.872, 0.884, 0.912, 0.924],
+    together: [0.872, 0.882, 0.893, 0.899],
+    benefits: [0.901, 0.907, 0.918, 0.924],
     waters: [0.935, 0.95, 2, 3],
   };
   // The timeline above was authored on [0, 1]; TL opens two gaps in it for the DOM interludes
@@ -997,6 +998,7 @@
     ["Advanced Diagnostics", 0.725],
     ["Materials Sciences", 0.805],
     ["Four ways", 0.876],
+    ["Pioneering science", 0.901],
     ["Waters", 0.935],
   ]
     .map(([n, at]) => [n, TL(at)])
@@ -1022,7 +1024,7 @@
     { s: "bio", a: 0.642, b: 0.692, zoom: 1.56, sx: 0, sy: 0.17 },
     { s: "dx", a: 0.722, b: 0.772, zoom: 1.66, sx: 0, sy: 0.12 },
     { s: "mat", a: 0.802, b: 0.852, zoom: 1.66, sx: 0, sy: 0.12 },
-    { s: "quad", a: 0.882, b: 0.914, zoom: 1.62, sx: 0, sy: -0.075 },
+    { s: "quad", a: 0.882, b: 0.92, zoom: 1.62, sx: 0, sy: -0.075 },
     { s: "core", a: 0.948, b: 2, zoom: 1.15, sx: 0, sy: -0.07 },
   ]
     .map((k) => ({ ...k, a: k.s === "globe" ? 0.098 : TL(k.a), b: TL(k.b) }))

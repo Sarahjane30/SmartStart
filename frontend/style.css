@@ -5915,6 +5915,7 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
 }
 .wm-panel h2.wm-big em, .wm-big-close em {
   font-family: var(--wm-serif); font-style: italic; font-weight: 400;
+  display: inline-block; padding: 0 0.14em 0.08em 0.04em; margin-right: -0.1em;
   color: transparent; -webkit-background-clip: text; background-clip: text;
   background-image: linear-gradient(100deg, #8fe6ff 0%, #60d6ff 35%, #6f8dff 75%, #b993ff 100%);
 }

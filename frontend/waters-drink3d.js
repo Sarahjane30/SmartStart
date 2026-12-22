@@ -205,12 +205,12 @@ function pose(s) {
   g.position.copy(restPos.lerp(drinkPos, raise));
   g.quaternion.copy(qG);
   g.updateMatrixWorld(true);
-  const wrist = new THREE.Vector3(-r * 1.9, h * 0.3, r * 0.25).applyMatrix4(g.matrixWorld);
+  const wrist = new THREE.Vector3(-r * 1.35, h * 0.32, r * 0.35).applyMatrix4(g.matrixWorld);
   twoBone(R.b.RightArm, R.b.RightForeArm, R.b.RightHand, wrist, new THREE.Vector3(-0.35, -1, -0.35));
   const grip = new THREE.Vector3(0, h * 0.4, 0).applyMatrix4(g.matrixWorld);
   const fingerTip = R.b.RightHandMiddle1 ? wp(R.b.RightHandMiddle1) : grip;
   aim(R.b.RightHand, fingerTip, grip.clone().add(new THREE.Vector3(0, 0, r)));
-  R.fingers.forEach((f) => rotWorld(f, R.curlAxis, 0.55));
+  R.fingers.forEach((f) => rotWorld(f, R.curlAxis, 0.95));
   R.root.updateMatrixWorld(true);
   const D = R.b.Head.matrixWorld.clone().multiply(R.headRest.clone().invert());
   bodyMat.userData.head.copy(R.ellipse).multiply(D.invert());

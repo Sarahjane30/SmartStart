@@ -5962,3 +5962,10 @@ sup.gr-ref:hover { background: var(--blue-600); color: #fff; }
   .wm-panel:is([data-part="science"], [data-part="impact"]) h3 { margin: 0.7rem 0 0.45rem; }
   .wm-big-close { font-size: 1.55rem; margin-top: 0.7rem; }
 }
+
+/* Gradient text paints only inside its box; pad it so descenders (y, g, p) and italic overhangs aren't clipped. */
+:is(.portal-title, .wm.is-brand .wm-intro h1, .wm-open-line em .w, .wm-open-line.is-reveal strong .w, .cx-statement b,
+  .wm-scene-h em .w, .wm-life-end em, .wm-open-div, .wm-drink .wm-scene-h *, .wm-dk-mid em, .wm-panel h2.wm-big span, .wm-big-close) {
+  padding-bottom: 0.14em; margin-bottom: -0.14em; padding-right: 0.08em; margin-right: -0.08em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}

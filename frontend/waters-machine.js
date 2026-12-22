@@ -201,6 +201,10 @@
     });
   }
 
+  S.bub = Array.from({ length: 110 }, () => ({
+    x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, v: 0.004 + Math.random() * 0.012, tw: Math.random() * TAU,
+  }));
+
   /* ---------- 3D ---------- */
 
   function project(p) {
@@ -429,6 +433,16 @@
       const depth = clamp((p.z + 5) / 9, 0, 1);
       const tw = 0.6 + 0.4 * Math.sin(S.t * 1.3 + d.tw);
       dot(p.x, p.y, d.r * (0.5 + depth), C.ice, (0.08 + depth * 0.22) * tw);
+    }
+    if (S.opening) {
+      const dt = Math.min(0.05, S.t - (S.bubT ?? S.t));
+      S.bubT = S.t;
+      for (const b of S.bub) {
+        if (!reduce) b.y -= b.v * dt;
+        if (b.y < -0.02) { b.y = 1.02; b.x = Math.random(); }
+        const tw = 0.55 + 0.45 * Math.sin(S.t * 0.9 + b.tw);
+        dot(b.x * S.w + Math.sin(S.t * 0.3 + b.tw) * 6, b.y * S.h, b.r, C.ice, 0.22 * tw);
+      }
     }
   }
 
@@ -967,7 +981,8 @@
     bio: [0.632, 0.642, 0.69, 0.7],
     dx: [0.712, 0.722, 0.77, 0.78],
     mat: [0.792, 0.802, 0.85, 0.86],
-    together: [0.872, 0.884, 0.912, 0.924],
+    together: [0.872, 0.882, 0.893, 0.899],
+    benefits: [0.901, 0.907, 0.918, 0.924],
     waters: [0.935, 0.95, 2, 3],
   };
   // The timeline above was authored on [0, 1]; TL opens two gaps in it for the DOM interludes
@@ -980,6 +995,10 @@
     puzzle: [0.521, 0.527, 0.562, 0.567],
     markets: [0.889, 0.895, 0.937, 0.943],
   });
+  // Shift everything after the prologue to make room for the drink → body → four-places story.
+  const SH = (y) => (y < 0 || y > 1 ? y : (y + 0.22) / 1.22);
+  Object.keys(OPEN_BEATS).forEach((k) => (OPEN_BEATS[k] = OPEN_BEATS[k].map(SH)));
+  OPEN_BEATS.pfas = [-1, 0, 0.232, 0.255];
   // Scene starts for the progress rail; clicking a tick scrolls there.
   const OPEN_CHAPTERS = [
     ["You've met Waters", -1],
@@ -993,6 +1012,7 @@
     ["Advanced Diagnostics", 0.725],
     ["Materials Sciences", 0.805],
     ["Four ways", 0.876],
+    ["Pioneering science", 0.901],
     ["Waters", 0.935],
   ]
     .map(([n, at]) => [n, TL(at)])
@@ -1000,6 +1020,8 @@
       ["Separation", 0.521],
       ["Problems that matter", 0.889],
     ])
+    .map(([n, at]) => [n, SH(at)])
+    .concat([["Four places", 0.17]])
     .sort((p, q) => p[1] - q[1]);
   // One continuous particle timeline: each keyframe is a formation held over [a, b].
   // Camera: `zoom`, horizontal offset `sx` (fraction of width) and vertical `sy` (fraction of height).
@@ -1016,7 +1038,7 @@
     { s: "bio", a: 0.642, b: 0.692, zoom: 1.56, sx: 0, sy: 0.17 },
     { s: "dx", a: 0.722, b: 0.772, zoom: 1.66, sx: 0, sy: 0.12 },
     { s: "mat", a: 0.802, b: 0.852, zoom: 1.66, sx: 0, sy: 0.12 },
-    { s: "quad", a: 0.882, b: 0.914, zoom: 1.62, sx: 0, sy: -0.075 },
+    { s: "quad", a: 0.882, b: 0.92, zoom: 1.62, sx: 0, sy: -0.075 },
     { s: "core", a: 0.948, b: 2, zoom: 1.15, sx: 0, sy: -0.07 },
   ]
     .map((k) => ({ ...k, a: k.s === "globe" ? 0.098 : TL(k.a), b: TL(k.b) }))
@@ -1025,6 +1047,7 @@
       { s: "rest", a: 0.522, b: 0.566, zoom: 1.6, sx: 0, sy: 0 },
       { s: "rest", a: 0.89, b: 0.942, zoom: 1.6, sx: 0, sy: 0 },
     ])
+    .map((k) => ({ ...k, a: SH(k.a), b: SH(k.b) }))
     .sort((p, q) => p.a - q.a);
   const KI = Object.fromEntries(KF.map((k, i) => [k.s, i]));
   const OBJ = ["tablet", "drop", "food", "material"];
@@ -1201,14 +1224,14 @@
     return { t, x: lerp(SEP.T0, SEP.T1, t), sig, h: 0.075 / sig };
   });
   const SEP_JIT = OPEN_DOTS.map(() => [gauss(), seeded() - 0.5]);
-  // A sample vial: glass walls to T, liquid filled to L, round bottom at B.
-  const VIAL = { W: 0.36, B: -0.72, L: 0.34, T: 0.82 };
+  // A conical (Erlenmeyer) flask: flat base at B, body tapering to the shoulder S, neck up to T, liquid to L.
+  const VIAL = { WB: 0.8, WN: 0.17, B: -0.98, S: 0.5, L: 0.18, T: 1.06 };
+  const flaskHalf = (y) => (y >= VIAL.S ? VIAL.WN : VIAL.WB - ((VIAL.WB - VIAL.WN) * (y - VIAL.B)) / (VIAL.S - VIAL.B));
   const VIAL_POS = OPEN_DOTS.map(() => {
     for (;;) {
-      const x = (seeded() * 2 - 1) * VIAL.W * 0.86;
-      const y = lerp(VIAL.B + 0.03, VIAL.L - 0.04, seeded());
-      const floor = VIAL.B + VIAL.W - Math.sqrt(Math.max(0, VIAL.W * VIAL.W * 0.74 - x * x));
-      if (y > floor) return [x, y, (seeded() - 0.5) * 0.2];
+      const y = lerp(VIAL.B + 0.05, VIAL.L - 0.05, seeded());
+      if (seeded() * VIAL.WB > flaskHalf(y)) continue;
+      return [(seeded() * 2 - 1) * flaskHalf(y) * 0.78, y, (seeded() - 0.5) * 0.2];
     }
   });
 
@@ -1378,6 +1401,102 @@
   opEls.lines.forEach((el) => splitWords(el.classList.contains("wm-open-scene") ? el.querySelector(".wm-scene-h") : el));
 
   // Jigsaw interlude: one pile that sorts itself into four colour groups as the visitor scrolls.
+  // The 00 prologue: a person drinks, the H2O follows the water into the body, the camera follows
+  // the molecules, and they fan out into the four everyday places Waters' science reaches.
+  const DRINK = (() => {
+    const scene = $(".wm-drink");
+    if (!scene) return null;
+    const stage = $(".wm-dk-stage", scene);
+    const cv = $(".wm-dk-mol", scene);
+    const ctx = cv.getContext("2d");
+    const icons = [...scene.querySelectorAll(".wm-dk-row svg")];
+    let seedN = 11;
+    const rnd = () => ((seedN = (seedN * 16807) % 2147483647) / 2147483647);
+    const mols = Array.from({ length: 44 }, (_, i) => ({
+      u: rnd(), g: i % 4, rot: rnd() * TAU, spin: (rnd() - 0.5) * 1.6, ph: rnd() * TAU, cx: (rnd() - 0.5) * 2, cy: (rnd() - 0.5) * 2, w: 0.35 + rnd() * 0.5,
+    }));
+    const ease = (x) => x * x * (3 - 2 * x);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    let S0 = 0;
+    let raf = 0;
+    let dpr = 1;
+    let mounted = false;
+    function molecule(x, y, rot, sc, a) {
+      ctx.globalAlpha = a;
+      const o = 4.4 * sc;
+      for (const d of [-0.92, 0.92]) {
+        ctx.beginPath();
+        ctx.arc(x + Math.cos(rot + d) * o * 1.35, y + Math.sin(rot + d) * o * 1.35, o * 0.56, 0, TAU);
+        ctx.fillStyle = "#eaf4ff";
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(x, y, o, 0, TAU);
+      ctx.fillStyle = "#60d6ff";
+      ctx.shadowColor = "#60d6ff";
+      ctx.shadowBlur = 10 * sc;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    function draw(now) {
+      const s = S0;
+      const t = reduce ? 0 : now / 1000;
+      if (!mounted && window.watersDrink3D) {
+        window.watersDrink3D.mount(stage);
+        mounted = true;
+      }
+      window.watersDrink3D?.set(s, now);
+      const box = cv.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (Math.round(box.width * dpr) !== cv.width || Math.round(box.height * dpr) !== cv.height) {
+        cv.width = Math.round(box.width * dpr);
+        cv.height = Math.round(box.height * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, box.width, box.height);
+      const fan = clamp((s - 0.58) / 0.12, 0, 1);
+      const show = clamp((s - 0.47) / 0.04, 0, 1);
+      if (show <= 0 || fan >= 1) return;
+      const sb = stage.getBoundingClientRect();
+      const c3 = window.watersDrink3D?.core();
+      const origin = c3 ? [c3[0] + sb.left - box.left, c3[1] + sb.top - box.top] : [box.width * 0.7, box.height * 0.55];
+      const targets = icons.map((ic) => {
+        const r = ic.getBoundingClientRect();
+        return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top];
+      });
+      mols.forEach((q) => {
+        const f = ease(clamp(fan * 1.5 - q.u * 0.5, 0, 1));
+        const start = [origin[0] + q.cx * 70 + Math.cos(t * q.w + q.ph) * 6, origin[1] + q.cy * 90 + Math.sin(t * q.w + q.ph) * 6];
+        const [tx, ty] = targets[q.g];
+        const a = 1 - ease(clamp((f - 0.7) / 0.3, 0, 1));
+        if (a <= 0.01) return;
+        const pt = [lerp(start[0], tx, f), lerp(start[1], ty, f) - Math.sin(f * Math.PI) * 40];
+        molecule(pt[0], pt[1], q.rot + t * q.spin, lerp(1.3, 0.8, f), a * show);
+      });
+      ctx.globalAlpha = 1;
+    }
+    function loop(now) {
+      raf = 0;
+      if (!(scene._k > 0)) return;
+      draw(now);
+      if (!reduce) raf = requestAnimationFrame(loop);
+    }
+    scene.querySelectorAll(".wm-dk-row button").forEach((b) =>
+      b.addEventListener("click", () => {
+        const W2 = OPEN_BEATS[b.dataset.go];
+        if (!W2) return;
+        opEls.scroll?.scrollTo({ top: (W2[1] + 0.004) * scrollMax(), behavior: reduce ? "auto" : "smooth" });
+        opEls.scroll?.focus({ preventScroll: true });
+      })
+    );
+    return (s) => {
+      S0 = s;
+      scene.classList.toggle("is-live", s > 0.64);
+      if (reduce) draw(performance.now());
+      else if (!raf) raf = requestAnimationFrame(loop);
+    };
+  })();
+
   const JIGSAW = (() => {
     const svg = $(".wm-sep-svg");
     if (!svg) return null;
@@ -1554,10 +1673,11 @@
     }
     if (s === "mixture") {
       const v = VIAL_POS[i];
-      const ang = seed * TAU + OP.stir * (0.6 + seed * 0.8) + t * 0.12;
-      const jig = [Math.sin(t * 0.9 + seed * 60) * 0.012, Math.cos(t * 0.7 + seed * 80) * 0.012];
+      const ph = seed * TAU + OP.stir * (0.6 + seed * 0.8) + t * 0.35;
+      const y = clamp(v[1] + Math.cos(ph * 0.8 + seed * 40) * 0.03, VIAL.B + 0.05, VIAL.L - 0.04);
+      const lim = flaskHalf(y) * 0.8;
       return {
-        w: [v[0] * Math.cos(ang) + jig[0], v[1] + jig[1], v[0] * Math.sin(ang) * 0.5 + v[2]],
+        w: [clamp(v[0] + Math.sin(ph) * 0.05, -lim, lim), y, v[2]],
         col: C[COMP[g]],
         size: 0.012,
         a: 1,
@@ -1758,7 +1878,7 @@
       OP.v = 0;
     }
     OP.st = stageAt(OP.p);
-    OP.sep = sm((OP.p - TL(0.457)) / (TL(0.486) - TL(0.457)));
+    OP.sep = sm((OP.p - SH(TL(0.457))) / (SH(TL(0.486)) - SH(TL(0.457))));
     if (OP.pin && !hitById(OP.pin)) OP.pin = null;
     const focus = OP.hover || OP.pin;
     const kt = Math.min(1, dt * 6);
@@ -1794,7 +1914,7 @@
       return { zoom: (g.r / S.unit / 1.06) * lerp(1, 1.06, t), sx: (g.cx - S.w / 2) / S.w, sy: (g.cy - S.h / 2) / S.h };
     }
     if (K.s === "core") {
-      const out = sm((OP.p - TL(0.975)) / (1 - TL(0.975)));
+      const out = sm((OP.p - SH(TL(0.975))) / (1 - SH(TL(0.975))));
       return { zoom: lerp(K.zoom, 1, out), sx: 0, sy: lerp(K.sy, 0, out) };
     }
     if (OBJ.includes(K.s)) return { zoom: K.zoom * (1 + 0.07 * t), sx: K.sx * (1 - 0.06 * t), sy: K.sy };
@@ -2018,62 +2138,62 @@
   function drawVial(a) {
     if (a <= 0.01) return;
     const P = (x, y) => project([x, y, 0]);
-    const { W, B, L, T } = VIAL;
-    const tl = P(-W, T);
-    const tr = P(W, T);
-    const bl = P(-W, B + W);
-    const bot = P(0, B + W);
-    const rad = bot.x - bl.x;
+    const { WB, WN, B, S, L, T } = VIAL;
+    const lip = P(-WN, T), lipR = P(WN, T), shL = P(-WN, S), shR = P(WN, S);
+    const bl = P(-WB, B), br = P(WB, B);
+    const k = (br.x - bl.x) * 0.06;
     const glass = () => {
       ctx.beginPath();
-      ctx.moveTo(tl.x, tl.y);
-      ctx.lineTo(bl.x, bl.y);
-      ctx.arc(bot.x, bot.y, rad, Math.PI, 0, true);
-      ctx.lineTo(tr.x, tr.y);
+      ctx.moveTo(lip.x, lip.y);
+      ctx.lineTo(shL.x, shL.y);
+      ctx.lineTo(bl.x + k * 0.4, bl.y - k);
+      ctx.quadraticCurveTo(bl.x, bl.y, bl.x + k, bl.y);
+      ctx.lineTo(br.x - k, br.y);
+      ctx.quadraticCurveTo(br.x, br.y, br.x - k * 0.4, br.y - k);
+      ctx.lineTo(shR.x, shR.y);
+      ctx.lineTo(lipR.x, lipR.y);
     };
     ctx.globalCompositeOperation = "source-over";
+    const halo = ctx.createRadialGradient((bl.x + br.x) / 2, bl.y - k * 3, 0, (bl.x + br.x) / 2, bl.y - k * 3, (br.x - bl.x) * 0.9);
+    halo.addColorStop(0, rgba(C.blue, 0.16 * a));
+    halo.addColorStop(1, rgba(C.blue, 0));
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc((bl.x + br.x) / 2, bl.y - k * 3, (br.x - bl.x) * 0.9, 0, TAU);
+    ctx.fill();
     glass();
     ctx.closePath();
-    const fill = ctx.createLinearGradient(tl.x, 0, tr.x, 0);
-    fill.addColorStop(0, rgba(C.ice, 0.1 * a));
-    fill.addColorStop(0.3, rgba(C.blue, 0.04 * a));
-    fill.addColorStop(0.85, rgba(C.ice, 0.12 * a));
+    const fill = ctx.createLinearGradient(bl.x, 0, br.x, 0);
+    fill.addColorStop(0, rgba(C.ice, 0.12 * a));
+    fill.addColorStop(0.35, rgba(C.blue, 0.04 * a));
+    fill.addColorStop(0.85, rgba(C.ice, 0.14 * a));
     ctx.fillStyle = fill;
     ctx.fill();
     ctx.globalCompositeOperation = "lighter";
-    const lq = P(-W, L);
-    const lr = P(W, L);
+    const hl = flaskHalf(L);
+    const lq = P(-hl, L), lr = P(hl, L);
     ctx.save();
     glass();
     ctx.closePath();
     ctx.clip();
-    const liq = ctx.createLinearGradient(0, lq.y, 0, bot.y + rad);
-    liq.addColorStop(0, rgba(C.blue, 0.2 * a));
-    liq.addColorStop(1, rgba(C.violet, 0.12 * a));
+    const liq = ctx.createLinearGradient(0, lq.y, 0, bl.y);
+    liq.addColorStop(0, rgba(C.blue, 0.22 * a));
+    liq.addColorStop(1, rgba(C.violet, 0.16 * a));
     ctx.fillStyle = liq;
-    ctx.fillRect(tl.x - 4, lq.y, tr.x - tl.x + 8, bot.y + rad - lq.y + 4);
+    ctx.fillRect(bl.x - 4, lq.y, br.x - bl.x + 8, bl.y - lq.y + 4);
     ctx.restore();
-    ctx.strokeStyle = rgba(C.cyan, 0.6 * a);
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = rgba(C.cyan, 0.65 * a);
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(lq.x, lq.y);
-    ctx.quadraticCurveTo((lq.x + lr.x) / 2, lq.y + 7, lr.x, lr.y);
+    ctx.ellipse((lq.x + lr.x) / 2, lq.y, (lr.x - lq.x) / 2, 7, 0, 0, TAU);
     ctx.stroke();
-    ctx.strokeStyle = rgba(C.ice, 0.55 * a);
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = rgba(C.ice, 0.6 * a);
+    ctx.lineWidth = 2.2;
     glass();
     ctx.stroke();
     ctx.beginPath();
-    ctx.ellipse((tl.x + tr.x) / 2, tl.y, (tr.x - tl.x) / 2 + 5, 6, 0, 0, TAU);
+    ctx.ellipse((lip.x + lipR.x) / 2, lip.y, (lipR.x - lip.x) / 2 + 6, 5, 0, 0, TAU);
     ctx.stroke();
-    ctx.strokeStyle = rgba(C.ice, 0.22 * a);
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(tl.x + rad * 0.3, tl.y + 20);
-    ctx.lineTo(bl.x + rad * 0.3, bl.y);
-    ctx.stroke();
-    const mid = P(0, (B + T) / 2);
-    if (a > 0.5) OP.hits.push({ id: "vial", cx: mid.x, cy: mid.y, rx: rad * 1.25, ry: (bot.y + rad - tl.y) / 2 + 6, r: rad });
   }
 
   const sceneT = (k) => (OP.st.A === k || OP.st.B === k ? localT(k) : 0);
@@ -2155,17 +2275,13 @@
     ctx.strokeStyle = rgba(C.cyan, (0.45 + 0.5 * hot) * a);
     ctx.lineWidth = 1.6;
     ctx.strokeRect(det0.x, det0.y, det1.x - det0.x, det1.y - det0.y);
-    canvasLabel("Detectors", det1.x + 12, (det0.y + det1.y) / 2, 0.8 * a, { sans: true, size: annot - 1, align: "start", col: C.cyan });
     canvasLabel("Laser", lz.x, labelY, 0.9 * a, { sans: true, size: annot, weight: 600, col: mixC(C.ice, C.violet, 0.5) });
     leader("Cells, in single file", P(FLOW.X0 + 0.75, 0).x, labelY, c0.y, a, annot);
-    canvasLabel("Fluid flow →", c0.x + rr, c0.y - annot * 0.75, 0.5 * a, { size: Math.max(11, annot - 5), align: "start" });
 
     const p0 = P(FLOW.PX0, FLOW.PY0);
     const p1 = P(FLOW.PX1, FLOW.PY0);
     const top = P(FLOW.PX0, FLOW.PY1);
     plotAxes(p0, p1, top, "Marker 2", "Marker 1 →", a, annot);
-    const n = Math.round(25000 * clamp((T - 0.08) / 0.8, 0, 1));
-    canvasLabel(`${n.toLocaleString("en-GB")} cells measured`, p1.x, top.y, 0.8 * a, { size: Math.max(11, annot - 4), align: "end", col: C.cyan });
     const gw = sm((T - 0.55) / 0.2) * a;
     if (gw > 0.01) {
       FLOW_POP.forEach((pop, g) => {
@@ -2287,7 +2403,7 @@
       ctx.beginPath();
       ctx.arc(c.x, c.y, 9 + ring * 18, 0, TAU);
       ctx.stroke();
-      canvasLabel("Positive: microbes detected", c.x - 20, c.y - annot * 1.5, pw, { sans: true, size: annot, weight: 600, align: "end", col: C.ice });
+      canvasLabel("Positive: microbes detected", c.x - 26, c.y - annot * 2.4, pw, { sans: true, size: annot, weight: 600, align: "end", col: C.ice });
       OP.hits.push({ id: "positive", cx: c.x, cy: c.y, r: 28, slot: "tr" });
     }
     const iw = sm((T - 0.72) / 0.14) * a;
@@ -2343,7 +2459,6 @@
     ctx.lineTo(tb0.x, lerp(tb0.y, tb1.y, 0.08 + 0.92 * T));
     ctx.stroke();
     ctx.lineCap = "butt";
-    canvasLabel("Temperature", tb1.x, tb1.y - annot * 0.9, 0.7 * a, { sans: true, size: annot - 2 });
     const sc = Q(0, 0.25);
     OP.hits.push({ id: "specimen", cx: sc.x, cy: sc.y, r: 0.5 * sc.s, rx: 0.55 * sc.s, ry: 0.35 * sc.s, slot: "tr" });
 
@@ -2663,8 +2778,6 @@
     const xw = weightOf(KI.mixture) ** 4;
     if (xw > 0.01) {
       drawVial(xw);
-      const b = project([0, VIAL.B - 0.16, 0]);
-      canvasLabel(coarse ? "Drag to stir" : "Drag to stir · hover to inspect", b.x, b.y, 0.6 * xw, { size: Math.max(11, annot - 5) });
     }
 
     const sw = weightOf(KI.separation) ** 2.5;
@@ -2744,7 +2857,6 @@
       lead("Sample", inl.x, inl.y - rr * 1.3);
       lead("Column", (c0.x + c1.x) / 2, c0.y);
       lead("Detector", (d0.x + d1.x) / 2, d0.y, C.cyan);
-      canvasLabel("Mobile phase flow →", c0.x + rr, c0.y - annot * 0.75, 0.5 * sw, { size: Math.max(11, annot - 5), align: "start" });
       OP.hits.push(
         { id: "sample", cx: inl.x, cy: inl.y - rr * 0.6, r: rr * 1.7, slot: "tr" },
         { id: "column", cx: (c0.x + c1.x) / 2, cy: (c0.y + c1.y) / 2, rx: (c1.x - c0.x) / 2, ry: rr * 1.6, r: rr, slot: "tr" },
@@ -2762,7 +2874,6 @@
       ctx.lineTo(base1.x, base1.y);
       ctx.stroke();
       canvasLabel("Time →", base1.x, base1.y + annot * 1.1, 0.75 * sw, { sans: true, size: annot - 1, align: "end" });
-      canvasLabel("Detector signal", axTop.x + 10, axTop.y, 0.75 * sw, { sans: true, size: annot - 1, align: "start" });
       const head = lerp(SEP.T0, SEP.T1, T);
       const sig = (x) => SEP_PEAK.reduce((s, pk) => s + pk.h * Math.exp(-((x - pk.x) ** 2) / (2 * pk.sig * pk.sig)), 0);
       SEP_PEAK.forEach((pk, g) => {
@@ -2904,6 +3015,7 @@
       if (el.classList.contains("wm-open-scene") && k > 0) {
         const hold = clamp((p - W[1]) / (W[2] - W[1]), 0, 1);
         el.style.setProperty("--s", hold.toFixed(3));
+        if (el.dataset.beat === "pfas") DRINK?.(hold);
         if (el.dataset.beat === "puzzle") JIGSAW?.(reduce ? 1 : clamp((p - W[0]) / (W[2] - W[0]) * 1.25 - 0.15, 0, 1));
       }
     });
@@ -3020,7 +3132,7 @@
     S.shift = lerp(S.shift, ct.shift, kc);
     S.shiftY = lerp(S.shiftY, ct.shiftY, kc);
     // Diagrams read best square-on, so the opening's parallax tilt relaxes while the separation is on screen.
-    const flat = S.opening ? 1 - 0.85 * Math.min(1, weightOf(KI.separation) + weightOf(KI.bio) + weightOf(KI.dx) + weightOf(KI.mat)) : 1;
+    const flat = S.opening ? Math.max(0, 1 - 0.85 * Math.min(1, weightOf(KI.separation) + weightOf(KI.bio) + weightOf(KI.dx) + weightOf(KI.mat)) - weightOf(KI.mixture)) : 1;
     const idleYaw = S.active ? 0 : Math.sin(S.t * 0.11) * (S.opening ? 0.12 : 0.3);
     S.yaw = lerp(S.yaw, (idleYaw + S.smx * (S.active ? 0.14 : S.opening ? 0.22 : 0.38)) * flat, kc);
     S.pitch = lerp(S.pitch, (0.16 + S.smy * (S.active ? 0.06 : S.opening ? 0.1 : 0.16)) * flat, kc);
@@ -3241,27 +3353,6 @@
   const divChips = (names) =>
     `<span class="wm-div-chips">${names.map((n) => `<span style="--c:${divColor(n)}">${esc(n)}</span>`).join("")}</span>`;
 
-  function divisionHTML(d) {
-    return `<p class="wm-div-her">${esc(d.heritage)}</p>
-      <p class="wm-div-q">${esc(d.question)}</p>
-      <p class="wm-div-simple">${esc(d.simple)}</p>
-      <h4>How it works</h4>
-      <p class="wm-div-how">${esc(d.how)}</p>
-      <h4>Key technologies</h4>
-      <ul class="wm-div-tech">${d.tech
-        .map(
-          (t) => `<li><strong>${esc(t.name)}</strong><span>${esc(t.what)}</span>${
-            t.status === "pending"
-              ? `<small class="wm-pending">Pending validation${t.source ? ` · <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a>` : ""}</small>`
-              : ""
-          }</li>`
-        )
-        .join("")}</ul>
-      <h4>Where it's used</h4>
-      <div class="wm-div-used">${d.used.map((u) => `<span>${esc(u)}</span>`).join("")}</div>
-      <p class="wm-plain"><span>For example</span>${esc(d.example)}</p>`;
-  }
-
   function uniTextHTML(u) {
     return `<button type="button" class="wm-uni-return">← Back to the interactive universe</button>
       <p class="wm-uni-tlegend">${esc(u.legend.simulation)}. ${esc(u.legend.labels)}. ${esc(u.legend.products)}.</p>
@@ -3279,45 +3370,28 @@
 
   const PANELS = {
     science(c) {
-      const divs = S.data.company.divisions;
-      return `${kicker(c)}<h2>${esc(c.title)}</h2>
-        <p class="wm-lead">${esc(c.lead)}</p>
-        <p class="wm-plain"><span>In plain words</span>${esc(c.simple)}</p>
-        <h3>Explore</h3>
-        <div class="wm-explore">${c.explore
+      return `${kicker(c)}<h2 class="wm-big"><span>${esc(c.headline[0])}</span> <em>${esc(c.headline[1])}</em></h2>
+        <p class="wm-big-lead">${esc(c.intro)}</p>
+        <ol class="wm-big-steps">${c.steps
           .map(
-            (x, i) => `<div class="wm-x-wrap"><button type="button" class="wm-x" data-x="${i}">
-              <strong>${esc(x.name)}</strong><span>${esc(x.simple)}</span><em aria-hidden="true">${x.goto ? "→" : "+"}</em></button>
-              ${x.deeper ? `<div class="wm-deeper" hidden><span>The technical version</span>${esc(x.deeper)}</div>` : ""}</div>`
+            (x, i) => `<li style="--i:${i}"><button type="button" class="wm-big-step"${x.ride ? ` data-ride="${x.ride}"` : ""}>
+              <b>${String(i + 1).padStart(2, "0")}</b><strong>${esc(x.name)}</strong><span>${esc(x.line)}</span></button></li>`
           )
-          .join("")}</div>
-        <h3>Four divisions <small>since Feb 2026</small></h3>
-        <div class="wm-div-tabs" role="tablist" aria-label="Waters divisions">${divs
-          .map(
-            (d, i) => `<button type="button" role="tab" class="wm-div-tab${i === S.division ? " is-on" : ""}" data-div="${i}"
-              aria-selected="${i === S.division}" style="--c:${rgba(C[DIV_COLORS[i]], 1)}"><i></i><strong>${esc(d.name)}</strong><span>${esc(d.what)}</span></button>`
-          )
-          .join("")}</div>
-        <article class="wm-div" role="tabpanel" style="--c:${rgba(C[DIV_COLORS[S.division]], 1)}">${divisionHTML(divs[S.division])}</article>
-        <p class="wm-plain"><span>How they fit together</span>${esc(c.together)}</p>`;
+          .join("")}</ol>
+        <h3>Four divisions, one mission</h3>
+        <ul class="wm-big-divs">${c.division_lines
+          .map((d, i) => `<li style="--c:${rgba(C[DIV_COLORS[i]], 1)}"><strong>${esc(d.name)}</strong><span>${esc(d.line)}</span></li>`)
+          .join("")}</ul>`;
     },
     impact(c) {
-      return `${kicker(c)}<h2>${esc(c.title)}</h2>
-        <p class="wm-lead">${esc(c.lead)}</p>
-        <ul class="wm-areas">${c.areas
+      return `${kicker(c)}<h2 class="wm-big"><span>${esc(c.headline[0])}</span> <em>${esc(c.headline[1])}</em></h2>
+        <p class="wm-big-lead">${esc(c.intro)}</p>
+        <ul class="wm-big-cards">${c.cards
           .map(
-            (a, i) => `<li data-area="${i}" tabindex="0"><i style="--c:${rgba(AREA_COLORS[i], 1)}"></i>
-              <div><strong>${esc(a.name)}</strong><span>${esc(a.what)}</span>${a.divisions ? divChips(a.divisions) : ""}</div></li>`
+            (a, i) => `<li data-area="${i}" tabindex="0" style="--c:${rgba(AREA_COLORS[i], 1)}"><i></i><strong>${esc(a.name)}</strong><span>${esc(a.line)}</span></li>`
           )
           .join("")}</ul>
-        ${
-          c.more
-            ? `<h3>And beyond</h3><ul class="wm-areas is-more">${c.more
-                .map((a) => `<li><div><strong>${esc(a.name)}</strong><span>${esc(a.what)}</span>${divChips(a.divisions)}</div></li>`)
-                .join("")}</ul>`
-            : ""
-        }
-        <p class="wm-plain"><span>The point</span>Not just measuring things — helping scientists make better decisions.</p>`;
+        <p class="wm-big-close">${esc(c.closing[0])} <em>${esc(c.closing[1])}</em></p>`;
     },
     technology(c) {
       const u = S.uni && c.universe;
@@ -3427,44 +3501,7 @@
       b.addEventListener("click", () => goStep(ORDER.indexOf(S.active) + Number(b.dataset.nav)))
     );
     if (id === "science") {
-      const c = comp("science");
-      P.querySelectorAll(".wm-x").forEach((b) =>
-        b.addEventListener("click", () => {
-          const x = c.explore[Number(b.dataset.x)];
-          if (x.goto === "technology") {
-            enterRide(/mass/i.test(x.name) ? "ms" : "lc");
-            return;
-          }
-          if (x.goto) {
-            goStep(ORDER.indexOf(x.goto));
-            return;
-          }
-          const d = b.parentElement.querySelector(".wm-deeper");
-          if (d) {
-            d.hidden = !d.hidden;
-            b.classList.toggle("is-open", !d.hidden);
-          }
-        })
-      );
-    }
-    if (id === "science") {
-      P.querySelectorAll("[data-div]").forEach((b) =>
-        b.addEventListener("click", () => {
-          S.division = Number(b.dataset.div);
-          const divs = S.data.company.divisions;
-          P.querySelectorAll("[data-div]").forEach((t) => {
-            const on = t === b;
-            t.classList.toggle("is-on", on);
-            t.setAttribute("aria-selected", String(on));
-          });
-          const art = P.querySelector(".wm-div");
-          art.style.setProperty("--c", rgba(C[DIV_COLORS[S.division]], 1));
-          art.innerHTML = divisionHTML(divs[S.division]);
-          art.classList.remove("is-swap");
-          void art.offsetWidth;
-          art.classList.add("is-swap");
-        })
-      );
+      P.querySelectorAll(".wm-big-step[data-ride]").forEach((b) => b.addEventListener("click", () => enterRide(b.dataset.ride)));
     }
     if (id === "impact") {
       P.querySelectorAll("[data-area]").forEach((li) => {
